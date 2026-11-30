@@ -10,6 +10,13 @@
   box-sizing: border-box;
 }
 
+/* Keeps every #anchor target clear of the sticky nav — covers direct links
+   straight to a hash (e.g. shared as yoursite.com/#faq) and acts as a
+   fallback for the JS-driven smooth scroll in smooth-scroll-provider.tsx. */
+[id] {
+  scroll-margin-top: 84px;
+}
+
 html {
   scroll-behavior: auto;
   /* No horizontal scroll anywhere — a safety net on top of per-section

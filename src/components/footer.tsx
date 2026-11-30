@@ -3,14 +3,23 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
-import { ChevronDownIcon } from "@/components/ui/icons";
-import { footerColumns } from "@/data/content";
+import { ChevronDownIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/icons";
+import { footerColumns, socialLinks } from "@/data/content";
 
-function SocialIcon({ label }: { label: string }) {
+const socialIcons = { instagram: InstagramIcon, linkedin: LinkedinIcon };
+
+function SocialIcon({ id, label, href }: { id: string; label: string; href: string }) {
+  const Icon = socialIcons[id as keyof typeof socialIcons];
   return (
-    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 text-xs font-semibold text-ink/60">
-      {label[0]}
-    </span>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 text-ink/60 transition-colors hover:border-cobalt hover:text-cobalt"
+    >
+      <Icon className="h-4 w-4" />
+    </a>
   );
 }
 
@@ -20,15 +29,15 @@ export function Footer() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <div>
-            <Logo variant="navy" className="h-10 w-10" />
+            <Logo variant="navy" className="h-14 w-14" />
             <p className="mt-5 max-w-xs text-sm text-ink/60">
               Helping ambitious professionals become ready for the
               opportunities they deserve.
             </p>
             <div className="mt-6 flex gap-3">
-              <SocialIcon label="LinkedIn" />
-              <SocialIcon label="Instagram" />
-              <SocialIcon label="X" />
+              {socialLinks.map((social) => (
+                <SocialIcon key={social.id} id={social.id} label={social.label} href={social.href} />
+              ))}
             </div>
           </div>
 

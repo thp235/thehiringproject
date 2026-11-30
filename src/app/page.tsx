@@ -2,7 +2,6 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/sections/hero";
 import { WhatWeDo } from "@/components/sections/what-we-do";
-import { VideoIntro } from "@/components/sections/video-intro";
 import { QuestionsWeHear } from "@/components/sections/questions-we-hear";
 import { StatementScene } from "@/components/sections/statement-scene";
 import { JobReadyProgram } from "@/components/sections/job-ready-program";
@@ -26,7 +25,6 @@ export default function Home() {
       <main>
         <Hero />
         <WhatWeDo />
-        <VideoIntro />
         <QuestionsWeHear />
         <StatementScene />
         <JobReadyProgram />

@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeadline } from "@/components/ui/split-headline";
 import { PillButton } from "@/components/ui/pill-button";
-import { MockPhoto } from "@/components/ui/mock-photo";
 import { viewportOnce } from "@/lib/motion";
 import { useEnquiry } from "@/lib/enquiry-context";
 import { founder } from "@/data/content";
@@ -37,11 +37,13 @@ export function MeetFounder() {
         <span className="absolute -top-3 rounded-full bg-cobalt px-3 py-1 text-xs font-semibold text-white">
           @founder
         </span>
-        <div className="mt-4 h-28 w-28 overflow-hidden rounded-full">
-          {/* [FOUNDER PHOTO] MOCK — replace with the founder's real portrait, neutral background */}
-          <MockPhoto
-            alt="[FOUNDER PHOTO] — replace with the founder's real portrait"
-            searchTerm="founder portrait, neutral background"
+        <div className="relative mt-4 h-28 w-28 overflow-hidden rounded-full">
+          <Image
+            src={founder.photo}
+            alt={`${founder.name}, ${founder.role}`}
+            fill
+            sizes="112px"
+            className="object-cover"
           />
         </div>
         <h3 className="mt-5 text-lg font-semibold text-ink">{founder.name}</h3>

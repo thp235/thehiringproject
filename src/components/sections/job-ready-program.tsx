@@ -4,32 +4,32 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeadline } from "@/components/ui/split-headline";
-import { icons, CheckIcon, ChevronDownIcon } from "@/components/ui/icons";
-import { MockPhoto } from "@/components/ui/mock-photo";
-import {
-  AssessmentScoreMock,
-  ChecklistMock,
-  ResumeBeforeAfterMock,
-  LinkedInHeaderMock,
-  MessageThreadMock,
-} from "@/components/ui/mock-ui-cards";
+import { icons, type IconName, CheckIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { viewportOnce } from "@/lib/motion";
 import { jobReadyProgramSteps, jobReadyProgramTabs, whatYouGetItems } from "@/data/content";
 
-const stepVisuals: Record<string, React.ReactNode> = {
-  assessment: <AssessmentScoreMock />,
-  "gap-analysis": <ChecklistMock />,
-  resume: <ResumeBeforeAfterMock />,
-  linkedin: <LinkedInHeaderMock />,
-  "recruiter-strategy": <MessageThreadMock />,
-  // MOCK — replace with a real photo (Unsplash/Pexels: "online job interview woman headset")
-  interviews: (
-    <MockPhoto
-      alt="[MOCK — replace] Woman wearing a headset in an online job interview"
-      searchTerm="online job interview woman headset"
-    />
-  ),
+// One consistent icon badge per step — matches the badge style used
+// everywhere else on the site (Who It's For, differentiators, etc.)
+// rather than squeezing a full mock UI card into a tiny thumbnail.
+const stepIcons: Record<string, IconName> = {
+  assessment: "target",
+  "gap-analysis": "compass",
+  resume: "resume",
+  linkedin: "linkedin",
+  "recruiter-strategy": "handshake",
+  interviews: "microphone",
 };
+
+function StepIcon({ stepId, className = "" }: { stepId: string; className?: string }) {
+  const Icon = icons[stepIcons[stepId]];
+  return (
+    <span
+      className={`flex shrink-0 items-center justify-center rounded-full bg-cobalt-pale text-navy ${className}`}
+    >
+      <Icon className="h-1/2 w-1/2" />
+    </span>
+  );
+}
 
 export function JobReadyProgram() {
   const [activeTab, setActiveTab] = useState<(typeof jobReadyProgramTabs)[number]["id"]>(
@@ -80,9 +80,7 @@ export function JobReadyProgram() {
                     aria-expanded={isOpen}
                     className="flex w-full items-center gap-4 p-4 text-left"
                   >
-                    <div className="h-14 w-20 shrink-0 overflow-hidden rounded-lg">
-                      {stepVisuals[step.id]}
-                    </div>
+                    <StepIcon stepId={step.id} className="h-11 w-11" />
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-semibold text-cobalt">{step.number}</p>
                       <p className="text-base font-semibold text-ink">{step.title}</p>
@@ -243,7 +241,7 @@ function TabPanel({
                 transition={{ duration: 0.5, delay: index * 0.07 }}
                 className="rounded-card border border-ink/5 bg-paper p-5"
               >
-                <div className="h-20 w-28 overflow-hidden rounded-lg">{stepVisuals[step.id]}</div>
+                <StepIcon stepId={step.id} className="h-12 w-12" />
                 <p className="mt-4 text-xs font-semibold text-cobalt">{step.number}</p>
                 <h3 className="mt-1 text-base font-semibold text-ink">{step.title}</h3>
                 <p className="mt-1.5 text-sm text-ink/60">{step.description}</p>

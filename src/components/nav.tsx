@@ -75,7 +75,7 @@ export function Nav() {
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-6 md:px-10"
       >
         <Link href="#top" className="flex items-center gap-2">
-          <Logo variant="navy" className="h-9 w-9" />
+          <Logo variant="navy" className="h-12 w-12 sm:h-14 sm:w-14" />
           <span className="sr-only">The Hiring Project — home</span>
         </Link>
 
@@ -169,7 +169,7 @@ function MobileMenuSheet({ onClose }: { onClose: () => void }) {
       }}
     >
       <div className="flex h-16 items-center justify-between px-5 sm:px-6">
-        <Logo variant="white" className="h-9 w-9" />
+        <Logo variant="white" className="h-12 w-12" />
         <button
           ref={closeButtonRef}
           type="button"

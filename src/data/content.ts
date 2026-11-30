@@ -110,12 +110,13 @@ export const founderStory = {
   ],
   pullQuote:
     "It's not just about finding a job. It's about becoming ready for the opportunities you deserve.",
-  signature: "— [FOUNDER NAME], Founder, The Hiring Project",
+  signature: "— Sanchika U, Founder, The Hiring Project",
 };
 
 export const founder = {
-  name: "[FOUNDER NAME]",
+  name: "Sanchika U",
   role: "Founder, The Hiring Project",
+  photo: "/founder/sanchika-u.jpg",
 };
 
 export const whoItsForCards = [
@@ -265,6 +266,21 @@ export const toolDockItems = [
   { id: "calendly", label: "Calendly" },
 ];
 
+export const contactEmail = "support@thehiringproject.co";
+
+export const socialLinks = [
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/thehiringproject_",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/the-hiringproject/",
+  },
+];
+
 export const footerColumns = [
   {
     title: "Program",
@@ -279,7 +295,7 @@ export const footerColumns = [
     links: [
       { label: "Why I started this", href: "#why-i-started-this" },
       { label: "Stories", href: "#stories" },
-      { label: "Contact", href: "#contact" },
+      { label: "Contact", href: `mailto:${contactEmail}` },
     ],
   },
   {

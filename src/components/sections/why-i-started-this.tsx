@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeadline } from "@/components/ui/split-headline";
 import { PillButton } from "@/components/ui/pill-button";
 import { FloatingTag } from "@/components/ui/floating-tag";
-import { MockPhoto } from "@/components/ui/mock-photo";
 import { viewportOnce } from "@/lib/motion";
 import { useEnquiry } from "@/lib/enquiry-context";
 import { founderStory, founder } from "@/data/content";
@@ -30,12 +30,14 @@ export function WhyIStartedThis() {
           transition={{ duration: 0.6 }}
           className="relative mx-auto w-full max-w-[280px] sm:max-w-[360px] lg:sticky lg:top-24 lg:max-w-none"
         >
-          <div className="aspect-[4/5] w-full">
-            {/* [FOUNDER PHOTO] MOCK — replace with the founder's real portrait */}
-            <MockPhoto
-              alt="[FOUNDER PHOTO] — replace with the founder's real portrait"
-              searchTerm="founder portrait, neutral background"
-              tone="navy"
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-card-lg">
+            <Image
+              src={founder.photo}
+              alt={`${founder.name}, ${founder.role}`}
+              fill
+              sizes="(max-width: 1024px) 360px, 480px"
+              className="object-cover"
+              priority
             />
           </div>
           <div className="absolute -bottom-4 left-4">
