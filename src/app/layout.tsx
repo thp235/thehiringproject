@@ -4,6 +4,9 @@ import "./globals.css";
 import { SmoothScrollProvider } from "@/lib/smooth-scroll-provider";
 import { EnquiryProvider } from "@/lib/enquiry-context";
 import { MetaPixel } from "@/components/meta-pixel";
+import { GoogleTagManager } from "@next/third-parties/google";
+
+const GTM_ID = "GTM-TVM8XPDH";
 
 const interTight = Inter_Tight({
   variable: "--font-sans",
@@ -20,8 +23,7 @@ const ebGaramond = EB_Garamond({
   display: "swap",
 });
 
-// [PLACEHOLDER] replace with the live production domain before launch.
-const siteUrl = "https://www.thehiringproject.com";
+const siteUrl = "https://www.thehiringproject.co";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -62,7 +64,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${interTight.variable} ${ebGaramond.variable}`}>
+      <GoogleTagManager gtmId={GTM_ID} />
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <MetaPixel />
         <SmoothScrollProvider>
           <EnquiryProvider>{children}</EnquiryProvider>
