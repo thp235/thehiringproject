@@ -3,6 +3,7 @@ import { Inter_Tight, EB_Garamond } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/lib/smooth-scroll-provider";
 import { EnquiryProvider } from "@/lib/enquiry-context";
+import { MetaPixel } from "@/components/meta-pixel";
 
 const interTight = Inter_Tight({
   variable: "--font-sans",
@@ -62,6 +63,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${interTight.variable} ${ebGaramond.variable}`}>
       <body>
+        <MetaPixel />
         <SmoothScrollProvider>
           <EnquiryProvider>{children}</EnquiryProvider>
         </SmoothScrollProvider>
