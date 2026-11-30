@@ -1,0 +1,51 @@
+/**
+ * Design tokens — The Hiring Project
+ * Single source of truth for colour, type and spacing.
+ * Tailwind v4 reads this @theme block and generates utilities
+ * (e.g. bg-navy, text-cobalt, font-display) directly from it.
+ */
+@theme {
+  /* ---- Colour ---- */
+  --color-paper: #f7f7f5; /* page background */
+  --color-card: #ffffff; /* card surfaces */
+  --color-ink: #0b0b12; /* primary text */
+  --color-navy: #0f1e45; /* dark sections, buttons */
+  --color-navy-ink: #0a1530; /* navy hover / shade */
+  --color-cobalt: #5b5bff; /* accent */
+  --color-cobalt-hover: #3b3bf5; /* accent hover */
+  --color-cobalt-pale: #e6e8ff; /* marquee / highlight block */
+  --color-line: rgba(11, 11, 18, 0.1);
+  --color-line-dark: rgba(255, 255, 255, 0.14);
+
+  /* ---- Shadow ---- */
+  --shadow-card: 0 20px 60px rgba(15, 30, 69, 0.08);
+  --shadow-card-hover: 0 28px 80px rgba(15, 30, 69, 0.14);
+
+  /* ---- Radius ---- */
+  --radius-card: 24px;
+  --radius-card-lg: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Type ---- */
+  --font-display: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: var(--font-serif-italic), "Apple Garamond", "EB Garamond", Georgia, serif;
+
+  --tracking-tightest: -0.04em;
+  --tracking-eyebrow: 0.22em;
+
+  --text-eyebrow: 0.6875rem; /* 11px */
+  --text-eyebrow--line-height: 1.4;
+
+  /* Fluid headline sizes — scale smoothly from phone to desktop instead of
+     jumping at breakpoints, per section headline size. */
+  --text-hero: clamp(2.25rem, 8vw, 6rem);
+  --text-hero--line-height: 1.02;
+  --text-heading: clamp(1.5rem, 5vw, 2.5rem);
+  --text-heading--line-height: 1.08;
+  --text-marquee: clamp(2rem, 10vw, 4rem);
+  --text-marquee--line-height: 1.1;
+
+  /* ---- Spacing scale additions ---- */
+  --spacing-section: 8rem;
+  --spacing-section-sm: 5rem;
+}
