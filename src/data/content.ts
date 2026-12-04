@@ -1,12 +1,12 @@
-// Placeholder content for The Hiring Project marketing site.
-// Anything marked [PLACEHOLDER] / [SQUARE BRACKETS] must be replaced with
-// real, approved copy/assets before launch. No invented testimonials,
-// stats, or client counts appear here.
+// Content sourced from the client's "About Us" document. Testimonials are
+// real, client-supplied quotes (first name + category only, as given) — not
+// invented. Anything still marked [PLACEHOLDER] / [SQUARE BRACKETS] needs a
+// real asset before launch.
 
 export const navLinks = [
   { label: "How it works", href: "#how-it-works" },
   { label: "Who it's for", href: "#who-its-for" },
-  { label: "Founder", href: "#coaches" },
+  { label: "Coaches", href: "#coaches" },
   { label: "Resources", href: "#resources" },
   { label: "Stories", href: "#stories" },
 ];
@@ -35,7 +35,7 @@ export const jobReadyProgramSteps = [
     number: "01",
     title: "Profile assessment",
     description:
-      "We review your experience, resume and LinkedIn to see exactly where you stand in the market you're targeting.",
+      "We review your experience, resume and LinkedIn to see exactly where you stand in the Australian market.",
   },
   {
     id: "gap-analysis",
@@ -49,28 +49,28 @@ export const jobReadyProgramSteps = [
     number: "03",
     title: "Resume repositioning",
     description:
-      "Your resume, rebuilt around the roles you want and the way employers in your target market read applications.",
+      "Your resume, rebuilt around the roles you want and the way Australian recruiters read applications.",
   },
   {
     id: "linkedin",
     number: "04",
-    title: "LinkedIn optimisation",
+    title: "LinkedIn & SEEK optimisation",
     description:
-      "A profile that tells your story, gets found by recruiters and earns their trust.",
+      "A profile that tells your story, gets found by recruiters on LinkedIn and SEEK, and earns their trust.",
   },
   {
     id: "recruiter-strategy",
     number: "05",
     title: "Recruiter strategy",
     description:
-      "How to find the right recruiters, what to say and how to follow up with confidence.",
+      "Targeting the right companies and decision makers — who to approach, what to say and how to follow up with confidence.",
   },
   {
     id: "interviews",
     number: "06",
     title: "Interview preparation",
     description:
-      "Mock interviews and feedback, so you know how to position yourself before the real one.",
+      "Mock interviews and real feedback, so you know how to position yourself before the real one.",
   },
 ];
 
@@ -82,7 +82,7 @@ export const jobReadyProgramTabs = [
 export const whatYouGetItems = [
   "1:1 guidance",
   "Resume and LinkedIn reviews",
-  "Target-market insights",
+  "Australian market insights",
   "Recruiter outreach templates",
   "Mock interviews with feedback",
   "Ongoing support through your program",
@@ -90,7 +90,7 @@ export const whatYouGetItems = [
 
 export const questionsWeHear = [
   "Why aren't my applications getting shortlisted?",
-  "What are employers abroad really looking for?",
+  "What are Australian employers really looking for?",
   "How do I make my resume and LinkedIn tell my story?",
   "How do I approach recruiters with confidence?",
   "How do I walk into an interview knowing how to position myself?",
@@ -99,38 +99,165 @@ export const questionsWeHear = [
 export const questionsClosingLine =
   "If you've asked any of these, you're not behind. You just haven't been shown how the system works — yet.";
 
-export const founderStory = {
-  paragraphs: [
-    "After speaking with more than 2,000 professionals across industries and career stages, I noticed a pattern. Talented, qualified people were missing out on opportunities — not because they lacked skills, but because they didn't know how to present themselves, position their profiles or navigate the hiring process.",
-    "I didn't start this because I had a perfect career journey, or because I had personally made the move myself. I started because I spent months behind the scenes of the international job market, working closely with candidates trying to build their careers abroad.",
-    "I saw the same problems again and again: not knowing how employers overseas evaluate candidates, resumes that weren't aligned with the roles people wanted, experience that didn't come through on LinkedIn, uncertainty about approaching recruiters, and interviews attended without a clear way to position themselves.",
-    "Working in career services, I saw the complete candidate journey — from the first consultation and profile assessment to onboarding, career strategy and interview preparation. I saw what works, what doesn't, and where candidates need genuine support.",
-    "So I built something of my own: a platform that goes beyond job listings. One that helps professionals see where they stand, close their gaps, strengthen their profiles and sharpen their interview skills.",
-    "I may not have made every move myself, but I've spent time understanding how hiring actually works in the countries our candidates are targeting, and the challenges candidates face getting there. That's the experience I'm bringing to The Hiring Project.",
-  ],
-  pullQuote:
-    "It's not just about finding a job. It's about becoming ready for the opportunities you deserve.",
-  signature: "— Sanchika U, Founder, The Hiring Project",
+// ---- Our story (collective — no individual founder) ----
+
+export const ourStory = {
+  eyebrow: "Our story",
+  intro:
+    "We didn't start with a business plan. We started by helping people, one professional at a time, until thousands of conversations showed us something we couldn't ignore.",
+  whereItBegan: {
+    heading: "Where it began",
+    paragraphs: [
+      "Long before The Hiring Project had a name, we were already doing this work. Reviewing resumes late at night. Jumping on calls with someone who had just been rejected again. Helping a friend of a friend prepare for an interview that could change their life.",
+      "Word spread. One conversation became ten, then hundreds, then thousands. Engineers and analysts. Marketers and nurses. Accountants, designers, fresh graduates and senior leaders with decades of experience. Many had moved countries. Many had invested everything they had, their savings, their family's hopes and years of study, into building a better future.",
+      "And almost every one of them was struggling to get a job.",
+    ],
+  },
+  quotes: {
+    heading: "What we kept hearing",
+    subheading: "Different people. The same sentences.",
+    items: [
+      "I've applied to hundreds of jobs and nobody calls back.",
+      "I have years of experience, but it doesn't seem to count here.",
+      "I don't know what recruiters are actually looking for.",
+      "I'm starting to think something is wrong with me.",
+    ],
+    closingLine: "Nothing was wrong with them. Nobody had shown them how the game is played.",
+  },
+  pattern: {
+    heading: "The pattern we couldn't ignore",
+    intro: "Again and again, talented people were being filtered out for the same four reasons.",
+    reasons: [
+      {
+        number: "01",
+        title: "The wrong resume",
+        description: "Written for another job market. Duties, not results. Lost in the first few seconds.",
+      },
+      {
+        number: "02",
+        title: "Invisible online",
+        description: "LinkedIn and SEEK profiles recruiters never find, telling no clear story.",
+      },
+      {
+        number: "03",
+        title: "No strategy",
+        description: "Applying everywhere, connecting with no one, and hoping someone notices.",
+      },
+      {
+        number: "04",
+        title: "Interviews that undersell",
+        description: "Real ability, explained in a way the person across the table doesn't hear.",
+      },
+    ],
+    closingLine: "None of these are talent problems. Every one of them can be fixed.",
+  },
+  moment: {
+    heading: "The moment we decided",
+    paragraphs: [
+      "The more people we helped, the clearer it became. When someone finally understood how hiring really works, everything changed. Resumes started getting responses. Recruiters started reaching out. Interviews stopped feeling like interrogations and started feeling like conversations. People who had almost given up started getting offers.",
+      "We saw that transformation again and again, and we realised it shouldn't depend on knowing the right person or getting lucky. Every talented professional deserves a clear path.",
+    ],
+  },
+  pullQuote: "So we built The Hiring Project to give them one.",
+  whereWeAreGoing: {
+    heading: "Where we are, and where we're going",
+    body: "We've worked with thousands of professionals and helped several candidates land professional roles in Australia — people who once felt invisible and are now building the careers they crossed the world for. And we're just getting started: our goal is a world where talent never goes unseen.",
+  },
 };
 
-export const founder = {
-  name: "Sanchika U",
-  role: "Founder, The Hiring Project",
-  photo: "/founder/sanchika-u.jpg",
+export const coachesInfo = {
+  eyebrow: "Our coaches",
+  headline: "Built by people who've sat on the other side of the table",
+  paragraphs: [
+    "Our coaches bring 10 to 15+ years in recruitment, hiring and career coaching, with advanced degrees up to PhD level. They have spent their careers deciding who gets hired, and helping professionals on this exact journey get there.",
+    "They know what a recruiter notices in the first few seconds, what makes a shortlist, and what makes a candidate easy to say yes to. That's the knowledge we put in your hands.",
+  ],
+};
+
+export const beyondJobSearch = {
+  eyebrow: "More than a job search",
+  headline: "We don't just help you get hired. We help you build a better life.",
+  intro:
+    "A job is one income. Skills are a future. That's why our extended programme goes beyond the job search, teaching the skills that give you options for the rest of your career.",
+  items: [
+    {
+      id: "entrepreneurship",
+      icon: "target" as const,
+      title: "Entrepreneurship",
+      description: "Think like a founder, spot opportunities and build something of your own.",
+    },
+    {
+      id: "freelancing",
+      icon: "handshake" as const,
+      title: "Freelancing",
+      description: "Turn your expertise into paid work and extra income.",
+    },
+    {
+      id: "website",
+      icon: "globe" as const,
+      title: "Your own website",
+      description: "Build a professional presence you own and control.",
+    },
+    {
+      id: "personal-brand",
+      icon: "pen" as const,
+      title: "Blogging and personal brand",
+      description: "Share what you know so opportunities come to you.",
+    },
+    {
+      id: "real-projects",
+      icon: "briefcase" as const,
+      title: "Real projects",
+      description: "Hands-on assignments that become proof of what you can do.",
+    },
+  ],
+};
+
+export const howWeWork = {
+  eyebrow: "How we work",
+  headline: "Personal. Practical. Honest.",
+  items: [
+    {
+      id: "start-with-you",
+      title: "We start with you",
+      description: "Your background, goals and real gaps, not a one-size-fits-all template.",
+    },
+    {
+      id: "step-by-step",
+      title: "Step by step",
+      description: "A clear plan for each week, so you always know what to do next.",
+    },
+    {
+      id: "real-feedback",
+      title: "Real feedback",
+      description: "Honest input from coaches who know what recruiters want, even when it's hard to hear.",
+    },
+    {
+      id: "in-your-corner",
+      title: "In your corner",
+      description: "Support through the rejections, the doubts and the wins, until you get there.",
+    },
+  ],
+};
+
+export const whatWeBelieve = {
+  eyebrow: "What we believe",
+  headline: "Honesty first. Always.",
+  body: "We don't promise jobs, and we don't give visa advice. Anyone who guarantees you a job isn't telling you the truth. What we do promise: to show you exactly how hiring works, help you present your real value, and stay in your corner while you do the work.",
 };
 
 export const whoItsForCards = [
   {
     id: "planning-move",
     icon: "compass" as const,
-    title: "Planning a move abroad",
+    title: "Planning a move to Australia",
     description:
       "You want to understand the market and arrive with a profile employers take seriously.",
   },
   {
     id: "not-getting-interviews",
     icon: "target" as const,
-    title: "Already there, not getting interviews",
+    title: "Already in Australia, not getting interviews",
     description: "You're applying, but the shortlists aren't coming. We find out why.",
   },
   {
@@ -148,35 +275,16 @@ export const whoItsForCards = [
   },
 ];
 
-export const differentiators = [
-  {
-    id: "strategy-first",
-    title: "Strategy before applications",
-    description: "We don't send you to apply blindly. We build your plan first.",
-  },
-  {
-    id: "market-specific",
-    title: "Market-specific guidance",
-    description:
-      "Advice shaped around how employers and recruiters actually work in the markets you're targeting.",
-  },
-  {
-    id: "honest-feedback",
-    title: "Honest feedback",
-    description: "Clear, direct input on where your profile stands and what needs to change.",
-  },
-];
-
 export const faqItems = [
   {
     id: "guarantee",
     question: "Do you guarantee a job?",
     answer:
-      "No. No one can honestly guarantee a job. What we guarantee is our effort: a clear strategy, a stronger profile and better preparation, so you're ready when the right opportunity comes.",
+      "No. No one can honestly guarantee a job, and we don't give visa advice either. What we guarantee is our effort: a clear strategy, a stronger profile and better preparation, so you're ready when the right opportunity comes.",
   },
   {
     id: "already-there",
-    question: "Do I need to already be in the country I'm targeting?",
+    question: "Do I need to be in Australia already?",
     answer:
       "No. We work with professionals who are planning their move as well as those already there.",
   },
@@ -199,40 +307,57 @@ export const faqItems = [
   },
 ];
 
-export const storyBentoItems = [
+// ---- Testimonials — real, client-supplied (name + category + quote) ----
+
+export const testimonials = [
   {
-    id: "story-1",
-    title: "[PLACEHOLDER — client name & role]",
-    line: "[PLACEHOLDER — one line on the outcome, to be supplied by the client]",
-    href: "#",
-    hasVideo: true,
-    photoAlt: "[MOCK — replace] Professional working in a modern office",
-    photoSearch: "modern office professional",
+    id: "puja",
+    name: "Puja",
+    category: "Interview prep",
+    quote:
+      "Interviews were always where I fell apart. I knew my work, but I'd ramble and undersell myself. The mock interviews at The Hiring Project changed that. My coach made me answer with real examples, gave honest feedback after every round, and we practised until it felt natural. In my next real interview, I actually felt calm.",
   },
   {
-    id: "story-2",
-    title: "[PLACEHOLDER — client name & role]",
-    line: "[PLACEHOLDER — one line on the outcome, to be supplied by the client]",
-    href: "#",
-    hasVideo: false,
-    photoAlt: "[MOCK — replace] Professional on a call beside a window",
-    photoSearch: "professional on call by window",
+    id: "anushka",
+    name: "Anushka",
+    category: "Resume",
+    quote:
+      "I'd been sending the same resume everywhere and hearing nothing. My coach showed me it was written for back home, not for Australian recruiters. We rebuilt it around results instead of duties and matched it to each job ad. For the first time, recruiters started calling me back.",
   },
   {
-    id: "story-3",
-    title: "[PLACEHOLDER — client name & role]",
-    line: "[PLACEHOLDER — one line on the outcome, to be supplied by the client]",
-    href: "#",
-    hasVideo: false,
-    photoAlt: "[MOCK — replace] Team meeting in a modern office",
-    photoSearch: "team meeting office",
+    id: "sarthak",
+    name: "Sarthak",
+    category: "Job-search strategy",
+    quote:
+      "I was applying to 20 jobs a day and burning out. The biggest thing I learned was strategy. We picked the right roles and companies, and I sent fewer applications that were actually tailored. It sounds simple, but it completely changed how I approached my job search.",
+  },
+  {
+    id: "sri",
+    name: "Sri",
+    category: "LinkedIn & SEEK",
+    quote:
+      "I didn't realise how much my LinkedIn and SEEK profiles mattered until we fixed them. My headline, summary and experience finally told one clear story. Within a couple of weeks, I started getting messages from recruiters instead of chasing them.",
+  },
+  {
+    id: "atharv",
+    name: "Atharv",
+    category: "Networking",
+    quote:
+      "Networking felt awkward to me. I didn't know who to message or what to say. My coach helped me find the right people at the companies I wanted and write messages that felt genuine, not pushy. Those conversations opened doors that online applications never did.",
+  },
+  {
+    id: "krishna",
+    name: "Krishna",
+    category: "The coaches",
+    quote:
+      "What stood out was the coaches themselves. They knew the recruitment process inside out, and they genuinely cared. At a point when I was losing confidence, they kept me focused and honest about what needed to change. It never felt like a course. It felt like having someone in my corner.",
   },
 ];
 
 export const resourceItems = [
   {
     id: "resume-checklist",
-    title: "International resume checklist",
+    title: "Australian resume checklist",
     description: "The things recruiters check first, in order.",
   },
   {
@@ -252,14 +377,14 @@ export const resourceItems = [
   },
   {
     id: "market-guide",
-    title: "Understanding international job markets",
+    title: "Understanding the Australian job market",
     description: "Where the roles are, and how hiring actually works.",
   },
 ];
 
 export const toolDockItems = [
   { id: "linkedin", label: "LinkedIn" },
-  { id: "glassdoor", label: "Glassdoor" },
+  { id: "seek", label: "SEEK" },
   { id: "indeed", label: "Indeed" },
   { id: "canva", label: "Canva" },
   { id: "docs", label: "Google Docs" },
@@ -293,7 +418,7 @@ export const footerColumns = [
   {
     title: "Company",
     links: [
-      { label: "Why I started this", href: "#why-i-started-this" },
+      { label: "Our story", href: "#our-story" },
       { label: "Stories", href: "#stories" },
       { label: "Contact", href: `mailto:${contactEmail}` },
     ],

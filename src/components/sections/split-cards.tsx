@@ -13,7 +13,7 @@ export function SplitCards() {
         <div className="flex flex-col justify-between overflow-hidden rounded-card-lg bg-navy p-8 text-white sm:p-10">
           <div>
             <h3 className="text-2xl font-bold tracking-tightest sm:text-3xl">
-              Meet the founder
+              Talk to a coach
             </h3>
             <div className="mt-8 aspect-[4/3] w-full overflow-hidden rounded-card">
               {/* MOCK — replace with a real photo (Unsplash/Pexels: "coach video call laptop smiling") */}

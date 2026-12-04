@@ -6,13 +6,15 @@ import { QuestionsWeHear } from "@/components/sections/questions-we-hear";
 import { StatementScene } from "@/components/sections/statement-scene";
 import { JobReadyProgram } from "@/components/sections/job-ready-program";
 import { Community } from "@/components/sections/community";
-import { WhyIStartedThis } from "@/components/sections/why-i-started-this";
-import { Stories } from "@/components/sections/stories";
+import { OurStory } from "@/components/sections/our-story";
+import { BeyondJobSearch } from "@/components/sections/beyond-job-search";
+import { Testimonials } from "@/components/sections/testimonials";
 import { Resources } from "@/components/sections/resources";
 import { ToolsDock } from "@/components/sections/tools-dock";
-import { MeetFounder } from "@/components/sections/meet-founder";
+import { OurCoaches } from "@/components/sections/our-coaches";
 import { WhoItsFor } from "@/components/sections/who-its-for";
-import { WhatMakesUsDifferent } from "@/components/sections/what-makes-us-different";
+import { HowWeWork } from "@/components/sections/how-we-work";
+import { WhatWeBelieve } from "@/components/sections/what-we-believe";
 import { MarqueeBand } from "@/components/sections/marquee-band";
 import { SplitCards } from "@/components/sections/split-cards";
 import { FAQ } from "@/components/sections/faq";
@@ -29,13 +31,15 @@ export default function Home() {
         <StatementScene />
         <JobReadyProgram />
         <Community />
-        <WhyIStartedThis />
-        <Stories />
+        <OurStory />
+        <BeyondJobSearch />
+        <Testimonials />
         <Resources />
         <ToolsDock />
-        <MeetFounder />
+        <OurCoaches />
         <WhoItsFor />
-        <WhatMakesUsDifferent />
+        <HowWeWork />
+        <WhatWeBelieve />
         <MarqueeBand />
         <SplitCards />
         <FAQ />
