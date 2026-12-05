@@ -6,13 +6,11 @@ import { SplitHeadline } from "@/components/ui/split-headline";
 import { PillButton } from "@/components/ui/pill-button";
 import { DocumentCoverMock } from "@/components/ui/mock-ui-cards";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons";
-import { useEnquiry } from "@/lib/enquiry-context";
 import { resourceItems } from "@/data/content";
 
 export function Resources() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
-  const { open } = useEnquiry();
 
   function scrollBy(direction: 1 | -1) {
     const track = trackRef.current;
@@ -59,19 +57,16 @@ export function Resources() {
             >
               <div className="relative">
                 <DocumentCoverMock title={item.title} index={index} />
-                <span className="absolute right-3 top-3 rounded-full bg-ink/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink/70">
-                  Coming soon
-                </span>
               </div>
               <h3 className="mt-5 text-lg font-semibold text-ink">{item.title}</h3>
               <p className="mt-2 text-sm text-ink/60">{item.description}</p>
-              <button
-                type="button"
-                onClick={() => open(item.title)}
+              <a
+                href={item.file}
+                download
                 className="mt-6 self-start text-sm font-semibold text-cobalt transition-colors hover:text-cobalt-hover"
               >
-                Get notified
-              </button>
+                Download free →
+              </a>
             </div>
           ))}
         </div>

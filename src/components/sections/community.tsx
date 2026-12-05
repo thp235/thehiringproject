@@ -137,9 +137,8 @@ const HeadlineBlock = ({ ref }: { ref?: React.Ref<HTMLDivElement> }) => {
         className="text-heading font-bold"
       />
       <p className="mt-5 text-sm text-ink/60 sm:text-base">
-        [MOCK — replace with real photos] A community of job seekers working
-        through the same search, at the same time, with the same coach in
-        their corner.
+        A community of job seekers working through the same search, at the
+        same time, with the same coach in their corner.
       </p>
     </div>
   );

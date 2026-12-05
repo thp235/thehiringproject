@@ -24,7 +24,6 @@ const kindIcon: Record<MockPhotoKind, typeof PortraitIcon> = {
 
 export function MockPhoto({
   alt,
-  searchTerm,
   kind = "person",
   className = "",
   tone = "light",
@@ -42,12 +41,6 @@ export function MockPhoto({
       className={`relative flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-card-lg ${toneClasses} ${className}`}
     >
       <Icon className="h-10 w-10" />
-      <span className="absolute left-3 top-3 rounded-full bg-black/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
-        Mock photo
-      </span>
-      <span className="absolute bottom-3 left-3 right-3 line-clamp-1 text-center text-[11px] text-current/70">
-        &ldquo;{searchTerm}&rdquo;
-      </span>
     </div>
   );
 }

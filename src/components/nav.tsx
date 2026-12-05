@@ -99,9 +99,6 @@ export function Nav() {
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <PillButton onClick={() => open()} className="px-4 py-2 text-xs">
-            Enquire now
-          </PillButton>
           <button
             type="button"
             aria-label="Open menu"

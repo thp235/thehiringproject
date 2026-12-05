@@ -356,29 +356,22 @@ export const testimonials = [
 
 export const resourceItems = [
   {
-    id: "resume-checklist",
-    title: "Australian resume checklist",
-    description: "The things recruiters check first, in order.",
+    id: "resume-template",
+    title: "Australian resume template",
+    description: "A ready-to-edit resume built around what Australian recruiters check first.",
+    file: "/resources/australian-resume-template.pdf",
   },
   {
-    id: "linkedin-audit",
-    title: "LinkedIn profile audit sheet",
-    description: "Score your own profile before a recruiter does.",
+    id: "linkedin-template",
+    title: "LinkedIn profile template",
+    description: "Turn your resume into a profile that tells the same story, section by section.",
+    file: "/resources/linkedin-profile-template.pdf",
   },
   {
-    id: "recruiter-templates",
-    title: "How to message a recruiter — templates",
-    description: "What to say, and when to follow up.",
-  },
-  {
-    id: "interview-questions",
-    title: "Top interview questions and how to answer them",
-    description: "The questions that come up again and again.",
-  },
-  {
-    id: "market-guide",
-    title: "Understanding the Australian job market",
-    description: "Where the roles are, and how hiring actually works.",
+    id: "seek-template",
+    title: "SEEK profile template",
+    description: "Everything your SEEK profile needs, from summary to screening questions.",
+    file: "/resources/seek-profile-template.pdf",
   },
 ];
 
