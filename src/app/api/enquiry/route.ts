@@ -24,14 +24,28 @@ export async function POST(request: Request) {
     );
   }
 
-  // TODO: wire this up to a real destination before launch — e.g.
-  //   - send via an email provider (Resend, Postmark, SendGrid), or
-  //   - push to a CRM (HubSpot, Notion, Airtable) via its API.
-  // For now this just logs the enquiry server-side so the form is testable end-to-end.
-  console.log("[enquiry] new submission", {
-    ...body,
-    submittedAt: new Date().toISOString(),
-  });
+  const submittedAt = new Date().toISOString();
+
+  // TODO: wire this up to an email provider too (Resend, Postmark, SendGrid)
+  // if you also want an email per enquiry, not just the sheet row.
+  console.log("[enquiry] new submission", { ...body, submittedAt });
+
+  // Appends a row to the team's Google Sheet via a bound Apps Script Web
+  // App — set GOOGLE_SHEETS_WEBHOOK_URL (see README for the Apps Script
+  // snippet to deploy). Failing to log to the sheet never blocks the
+  // visitor's enquiry/download from succeeding.
+  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+  if (webhookUrl) {
+    try {
+      await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, submittedAt }),
+      });
+    } catch (error) {
+      console.error("[enquiry] failed to log to Google Sheet", error);
+    }
+  }
 
   return NextResponse.json({ ok: true });
 }

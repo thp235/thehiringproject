@@ -5,13 +5,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEnquiry } from "@/lib/enquiry-context";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { challengeOptions, experienceOptions } from "@/data/content";
+import { countryCodes, DEFAULT_COUNTRY_ISO } from "@/data/country-codes";
 import { CloseIcon, CheckIcon } from "@/components/ui/icons";
 
 type FormState = {
   fullName: string;
   email: string;
+  countryIso: string;
   phone: string;
-  currentCountry: string;
   currentRole: string;
   experience: string;
   challenges: string[];
@@ -21,8 +22,8 @@ type FormState = {
 const emptyForm: FormState = {
   fullName: "",
   email: "",
+  countryIso: DEFAULT_COUNTRY_ISO,
   phone: "",
-  currentCountry: "",
   currentRole: "",
   experience: "",
   challenges: [],
@@ -41,13 +42,16 @@ function validate(form: FormState): Errors {
   }
   if (!form.phone.trim()) {
     errors.phone = "Enter your phone / WhatsApp number.";
-  } else if (!/^\+?[0-9\s-]{7,}$/.test(form.phone)) {
-    errors.phone = "Include your country code, e.g. +1 555 123 4567.";
+  } else if (!/^[0-9\s-]{5,}$/.test(form.phone)) {
+    errors.phone = "Enter a valid phone number.";
   }
-  if (!form.currentCountry.trim()) errors.currentCountry = "Enter your current country.";
   if (!form.currentRole.trim()) errors.currentRole = "Enter your current role or field.";
   if (!form.experience) errors.experience = "Select your years of experience.";
   return errors;
+}
+
+function dialCodeFor(iso: string) {
+  return countryCodes.find((c) => c.iso === iso)?.dial ?? "+61";
 }
 
 export function EnquiryModal() {
@@ -95,16 +99,15 @@ export function EnquiryModal() {
             aria-labelledby="enquiry-modal-title"
             {...panelMotion}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex h-[92dvh] w-full max-w-lg flex-col overflow-y-auto rounded-t-card-lg bg-card p-6 shadow-card-hover sm:h-auto sm:max-h-[90vh] sm:rounded-card-lg sm:p-8"
-            style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+            className="relative flex h-[92svh] w-full max-w-lg flex-col overflow-hidden rounded-t-card-lg bg-card shadow-card-hover sm:h-auto sm:max-h-[85svh] sm:rounded-card-lg"
           >
-            <div className="mx-auto mb-2 h-1.5 w-10 shrink-0 rounded-full bg-ink/15 sm:hidden" />
+            <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-ink/15 sm:hidden" />
 
             <button
               type="button"
               onClick={close}
               aria-label="Close enquiry form"
-              className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full text-ink/50 transition-colors hover:bg-paper hover:text-ink sm:right-5 sm:top-5"
+              className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full text-ink/50 transition-colors hover:bg-paper hover:text-ink sm:right-4 sm:top-4"
             >
               <CloseIcon className="h-4 w-4" />
             </button>
@@ -165,10 +168,16 @@ function EnquiryFormBody({
     setSubmitting(true);
     setSubmitError(null);
     try {
+      const dial = dialCodeFor(form.countryIso);
       const response = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, resource, resourceFile }),
+        body: JSON.stringify({
+          ...form,
+          phone: `${dial} ${form.phone.trim()}`,
+          resource,
+          resourceFile,
+        }),
       });
       if (!response.ok) throw new Error("Request failed");
       setSubmitted(true);
@@ -193,128 +202,137 @@ function EnquiryFormBody({
   }
 
   return (
-    <>
-      <h2 id="enquiry-modal-title" className="text-xl font-bold text-ink sm:text-2xl">
-        {resourceFile ? "Get your free download" : "Enquire now"}
-      </h2>
-      <p className="mt-1.5 text-sm text-ink/60">
-        {resourceFile
-          ? "A few quick details and we'll send you straight to the download."
-          : "Tell us where you are and we'll get back to you within 24–48 hours."}
-      </p>
-      {resource && (
-        <p className="mt-2 inline-flex w-fit items-center rounded-full bg-cobalt-pale px-3 py-1 text-xs font-semibold text-navy">
-          Regarding: {resource}
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="shrink-0 px-6 pt-4 sm:px-8 sm:pt-8">
+        <h2 id="enquiry-modal-title" className="text-xl font-bold text-ink sm:text-2xl">
+          {resourceFile ? "Get your free download" : "Enquire now"}
+        </h2>
+        <p className="mt-1.5 text-sm text-ink/60">
+          {resourceFile
+            ? "A few quick details and we'll send you straight to the download."
+            : "Tell us where you are and we'll get back to you within 24–48 hours."}
         </p>
-      )}
-
-      <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
-        <Field label="Full name" error={errors.fullName}>
-          <input
-            ref={firstFieldRef}
-            type="text"
-            value={form.fullName}
-            onChange={(e) => updateField("fullName", e.target.value)}
-            className={inputClass(Boolean(errors.fullName))}
-            autoComplete="name"
-          />
-        </Field>
-
-        <Field label="Email" error={errors.email}>
-          <input
-            type="email"
-            value={form.email}
-            onChange={(e) => updateField("email", e.target.value)}
-            className={inputClass(Boolean(errors.email))}
-            autoComplete="email"
-          />
-        </Field>
-
-        <Field label="Phone / WhatsApp (with country code)" error={errors.phone}>
-          <input
-            type="tel"
-            inputMode="tel"
-            placeholder="+1 555 123 4567"
-            value={form.phone}
-            onChange={(e) => updateField("phone", e.target.value)}
-            className={inputClass(Boolean(errors.phone))}
-            autoComplete="tel"
-          />
-        </Field>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Current country" error={errors.currentCountry}>
-            <input
-              type="text"
-              value={form.currentCountry}
-              onChange={(e) => updateField("currentCountry", e.target.value)}
-              className={inputClass(Boolean(errors.currentCountry))}
-              autoComplete="country-name"
-            />
-          </Field>
-          <Field label="Current role / field" error={errors.currentRole}>
-            <input
-              type="text"
-              value={form.currentRole}
-              onChange={(e) => updateField("currentRole", e.target.value)}
-              className={inputClass(Boolean(errors.currentRole))}
-            />
-          </Field>
-        </div>
-
-        <Field label="Years of experience" error={errors.experience}>
-          <select
-            value={form.experience}
-            onChange={(e) => updateField("experience", e.target.value)}
-            className={inputClass(Boolean(errors.experience))}
-          >
-            <option value="">Select…</option>
-            {experienceOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </Field>
-
-        <div>
-          <p className="mb-2 text-sm font-medium text-ink/80">
-            What&apos;s your biggest challenge right now?
+        {resource && (
+          <p className="mt-2 inline-flex w-fit items-center rounded-full bg-cobalt-pale px-3 py-1 text-xs font-semibold text-navy">
+            Regarding: {resource}
           </p>
-          <div className="flex flex-wrap gap-2">
-            {challengeOptions.map((option) => {
-              const active = form.challenges.includes(option);
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => toggleChallenge(option)}
-                  aria-pressed={active}
-                  className={`flex min-h-11 items-center rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors active:scale-[0.98] ${
-                    active
-                      ? "border-navy bg-navy text-white"
-                      : "border-ink/15 bg-transparent text-ink/60 hover:border-cobalt hover:text-cobalt"
-                  }`}
+        )}
+      </div>
+
+      <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5 sm:px-8">
+          <div className="flex flex-col gap-4">
+            <Field label="Full name" error={errors.fullName}>
+              <input
+                ref={firstFieldRef}
+                type="text"
+                value={form.fullName}
+                onChange={(e) => updateField("fullName", e.target.value)}
+                className={`${inputClass(Boolean(errors.fullName))} w-full`}
+                autoComplete="name"
+              />
+            </Field>
+
+            <Field label="Email" error={errors.email}>
+              <input
+                type="email"
+                value={form.email}
+                onChange={(e) => updateField("email", e.target.value)}
+                className={`${inputClass(Boolean(errors.email))} w-full`}
+                autoComplete="email"
+              />
+            </Field>
+
+            <Field label="Phone / WhatsApp" error={errors.phone}>
+              <div className="flex gap-2">
+                <select
+                  value={form.countryIso}
+                  onChange={(e) => updateField("countryIso", e.target.value)}
+                  aria-label="Country code"
+                  className={`${inputClass(false)} w-[7.5rem] shrink-0 px-2 text-sm`}
                 >
-                  {option}
-                </button>
-              );
-            })}
+                  {countryCodes.map((c) => (
+                    <option key={c.iso} value={c.iso}>
+                      {c.iso} {c.dial}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="tel"
+                  inputMode="tel"
+                  placeholder="412 345 678"
+                  value={form.phone}
+                  onChange={(e) => updateField("phone", e.target.value)}
+                  className={`${inputClass(Boolean(errors.phone))} min-w-0 flex-1`}
+                  autoComplete="tel-national"
+                />
+              </div>
+            </Field>
+
+            <Field label="Current role / field" error={errors.currentRole}>
+              <input
+                type="text"
+                value={form.currentRole}
+                onChange={(e) => updateField("currentRole", e.target.value)}
+                className={`${inputClass(Boolean(errors.currentRole))} w-full`}
+              />
+            </Field>
+
+            <Field label="Years of experience" error={errors.experience}>
+              <select
+                value={form.experience}
+                onChange={(e) => updateField("experience", e.target.value)}
+                className={`${inputClass(Boolean(errors.experience))} w-full`}
+              >
+                <option value="">Select…</option>
+                {experienceOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </Field>
+
+            <div>
+              <p className="mb-2 text-sm font-medium text-ink/80">
+                What&apos;s your biggest challenge right now?
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {challengeOptions.map((option) => {
+                  const active = form.challenges.includes(option);
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => toggleChallenge(option)}
+                      aria-pressed={active}
+                      className={`flex min-h-11 items-center rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors active:scale-[0.98] ${
+                        active
+                          ? "border-navy bg-navy text-white"
+                          : "border-ink/15 bg-transparent text-ink/60 hover:border-cobalt hover:text-cobalt"
+                      }`}
+                    >
+                      {option}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <Field label="Message (optional)">
+              <textarea
+                value={form.message}
+                onChange={(e) => updateField("message", e.target.value)}
+                rows={3}
+                className={`${inputClass(false)} w-full`}
+              />
+            </Field>
+
+            {submitError && <p className="text-sm text-red-600">{submitError}</p>}
           </div>
         </div>
 
-        <Field label="Message (optional)">
-          <textarea
-            value={form.message}
-            onChange={(e) => updateField("message", e.target.value)}
-            rows={3}
-            className={inputClass(false)}
-          />
-        </Field>
-
-        {submitError && <p className="text-sm text-red-600">{submitError}</p>}
-
-        <div className="sticky bottom-0 -mx-6 mt-2 bg-card px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:static sm:mx-0 sm:px-0 sm:pb-0">
+        <div className="shrink-0 border-t border-ink/10 bg-card px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-8">
           <button
             type="submit"
             disabled={submitting}
@@ -324,7 +342,7 @@ function EnquiryFormBody({
           </button>
         </div>
       </form>
-    </>
+    </div>
   );
 }
 
@@ -351,7 +369,7 @@ function SubmittedPanel({
   }, [resourceFile, downloadTriggeredRef]);
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center text-center">
+    <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-8 text-center sm:px-8">
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cobalt-pale text-navy">
         <CheckIcon className="h-6 w-6" />
       </span>
@@ -398,7 +416,7 @@ function SubmittedPanel({
 
 function inputClass(hasError: boolean) {
   // text-base (16px) prevents iOS Safari auto-zooming into the field on focus.
-  return `w-full rounded-xl border bg-paper px-3.5 py-3 text-base text-ink outline-none transition-colors focus:border-cobalt ${
+  return `rounded-xl border bg-paper px-3.5 py-3 text-base text-ink outline-none transition-colors focus:border-cobalt ${
     hasError ? "border-red-400" : "border-ink/15"
   }`;
 }

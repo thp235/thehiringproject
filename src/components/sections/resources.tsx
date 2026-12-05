@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeadline } from "@/components/ui/split-headline";
 import { PillButton } from "@/components/ui/pill-button";
-import { DocumentCoverMock } from "@/components/ui/mock-ui-cards";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons";
 import { useEnquiry } from "@/lib/enquiry-context";
 import { resourceItems } from "@/data/content";
@@ -51,14 +51,20 @@ export function Resources() {
           className="-mx-5 mt-12 flex gap-5 overflow-x-auto px-5 pb-4 sm:-mx-6 sm:px-6 md:-mx-10 md:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           style={{ scrollSnapType: "x mandatory" }}
         >
-          {resourceItems.map((item, index) => (
+          {resourceItems.map((item) => (
             <div
               key={item.id}
               style={{ scrollSnapAlign: "start" }}
               className="flex min-w-[82%] flex-col rounded-card-lg bg-card p-6 shadow-card sm:min-w-[300px]"
             >
-              <div className="relative">
-                <DocumentCoverMock title={item.title} index={index} />
+              <div className="relative h-32 w-full overflow-hidden rounded-card">
+                <Image
+                  src={item.thumbnail}
+                  alt=""
+                  fill
+                  sizes="(min-width: 640px) 300px, 82vw"
+                  className="object-cover"
+                />
               </div>
               <h3 className="mt-5 text-lg font-semibold text-ink">{item.title}</h3>
               <p className="mt-2 text-sm text-ink/60">{item.description}</p>

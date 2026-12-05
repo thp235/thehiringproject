@@ -360,18 +360,21 @@ export const resourceItems = [
     title: "Australian resume template",
     description: "A ready-to-edit resume built around what Australian recruiters check first.",
     file: "/resources/australian-resume-template.pdf",
+    thumbnail: "/resources/thumbnails/australian-resume-template.png",
   },
   {
     id: "linkedin-template",
     title: "LinkedIn profile template",
     description: "Turn your resume into a profile that tells the same story, section by section.",
     file: "/resources/linkedin-profile-template.pdf",
+    thumbnail: "/resources/thumbnails/linkedin-profile-template.png",
   },
   {
     id: "seek-template",
     title: "SEEK profile template",
     description: "Everything your SEEK profile needs, from summary to screening questions.",
     file: "/resources/seek-profile-template.pdf",
+    thumbnail: "/resources/thumbnails/seek-profile-template.png",
   },
 ];
 
