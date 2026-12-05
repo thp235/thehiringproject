@@ -51,7 +51,7 @@ function validate(form: FormState): Errors {
 }
 
 export function EnquiryModal() {
-  const { isOpen, resource, close } = useEnquiry();
+  const { isOpen, resource, resourceFile, close } = useEnquiry();
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -111,7 +111,7 @@ export function EnquiryModal() {
 
             {/* Mounted fresh every time the modal opens, so form state
                 always starts empty without needing to reset it in an effect. */}
-            <EnquiryFormBody resource={resource} onClose={close} />
+            <EnquiryFormBody resource={resource} resourceFile={resourceFile} onClose={close} />
           </motion.div>
         </div>
       )}
@@ -119,8 +119,17 @@ export function EnquiryModal() {
   );
 }
 
-function EnquiryFormBody({ resource, onClose }: { resource?: string; onClose: () => void }) {
+function EnquiryFormBody({
+  resource,
+  resourceFile,
+  onClose,
+}: {
+  resource?: string;
+  resourceFile?: string;
+  onClose: () => void;
+}) {
   const firstFieldRef = useRef<HTMLInputElement>(null);
+  const downloadTriggeredRef = useRef(false);
 
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Errors>({});
@@ -159,7 +168,7 @@ function EnquiryFormBody({ resource, onClose }: { resource?: string; onClose: ()
       const response = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, resource }),
+        body: JSON.stringify({ ...form, resource, resourceFile }),
       });
       if (!response.ok) throw new Error("Request failed");
       setSubmitted(true);
@@ -174,34 +183,24 @@ function EnquiryFormBody({ resource, onClose }: { resource?: string; onClose: ()
 
   if (submitted) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cobalt-pale text-navy">
-          <CheckIcon className="h-6 w-6" />
-        </span>
-        <h2 className="mt-5 text-xl font-bold text-ink">Thank you</h2>
-        <p className="mt-2 max-w-sm text-sm text-ink/60">
-          We&apos;ve got your enquiry. We&apos;ll get back to you within
-          24–48 hours with next steps.
-        </p>
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-6 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white"
-        >
-          Close
-        </button>
-      </div>
+      <SubmittedPanel
+        resource={resource}
+        resourceFile={resourceFile}
+        downloadTriggeredRef={downloadTriggeredRef}
+        onClose={onClose}
+      />
     );
   }
 
   return (
     <>
       <h2 id="enquiry-modal-title" className="text-xl font-bold text-ink sm:text-2xl">
-        Enquire now
+        {resourceFile ? "Get your free download" : "Enquire now"}
       </h2>
       <p className="mt-1.5 text-sm text-ink/60">
-        Tell us where you are and we&apos;ll get back to you within 24–48
-        hours.
+        {resourceFile
+          ? "A few quick details and we'll send you straight to the download."
+          : "Tell us where you are and we'll get back to you within 24–48 hours."}
       </p>
       {resource && (
         <p className="mt-2 inline-flex w-fit items-center rounded-full bg-cobalt-pale px-3 py-1 text-xs font-semibold text-navy">
@@ -326,6 +325,74 @@ function EnquiryFormBody({ resource, onClose }: { resource?: string; onClose: ()
         </div>
       </form>
     </>
+  );
+}
+
+function SubmittedPanel({
+  resource,
+  resourceFile,
+  downloadTriggeredRef,
+  onClose,
+}: {
+  resource?: string;
+  resourceFile?: string;
+  downloadTriggeredRef: React.RefObject<boolean>;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    if (!resourceFile || downloadTriggeredRef.current) return;
+    downloadTriggeredRef.current = true;
+    const link = document.createElement("a");
+    link.href = resourceFile;
+    link.download = "";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }, [resourceFile, downloadTriggeredRef]);
+
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center text-center">
+      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cobalt-pale text-navy">
+        <CheckIcon className="h-6 w-6" />
+      </span>
+      <h2 className="mt-5 text-xl font-bold text-ink">Thank you</h2>
+      {resourceFile ? (
+        <>
+          <p className="mt-2 max-w-sm text-sm text-ink/60">
+            Your download should start automatically. We&apos;ll also follow
+            up by email within 24–48 hours.
+          </p>
+          <a
+            href={resourceFile}
+            download
+            className="mt-6 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-ink"
+          >
+            Download {resource ?? "your resource"}
+          </a>
+          <button
+            type="button"
+            onClick={onClose}
+            className="mt-3 text-sm font-semibold text-ink/50 hover:text-ink"
+          >
+            Close
+          </button>
+        </>
+      ) : (
+        <>
+          <p className="mt-2 max-w-sm text-sm text-ink/60">
+            We&apos;ve got your enquiry. We&apos;ll get back to you within
+            24–48 hours with next steps.
+          </p>
+          <button
+            type="button"
+            onClick={onClose}
+            className="mt-6 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white"
+          >
+            Close
+          </button>
+        </>
+      )}
+    </div>
   );
 }
 
