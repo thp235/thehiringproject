@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEnquiry } from "@/lib/enquiry-context";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { challengeOptions, experienceOptions } from "@/data/content";
 import { countryCodes, DEFAULT_COUNTRY_ISO } from "@/data/country-codes";
-import { CloseIcon, CheckIcon } from "@/components/ui/icons";
+import { CloseIcon } from "@/components/ui/icons";
 
 type FormState = {
   fullName: string;
@@ -17,6 +18,7 @@ type FormState = {
   experience: string;
   challenges: string[];
   message: string;
+  whatsappOptIn: boolean;
 };
 
 const emptyForm: FormState = {
@@ -28,6 +30,7 @@ const emptyForm: FormState = {
   experience: "",
   challenges: [],
   message: "",
+  whatsappOptIn: true,
 };
 
 type Errors = Partial<Record<keyof FormState, string>>;
@@ -45,7 +48,8 @@ function validate(form: FormState): Errors {
   } else if (!/^[0-9\s-]{5,}$/.test(form.phone)) {
     errors.phone = "Enter a valid phone number.";
   }
-  if (!form.currentRole.trim()) errors.currentRole = "Enter your current role or field.";
+  if (!form.currentRole.trim())
+    errors.currentRole = "Enter your current role or field.";
   if (!form.experience) errors.experience = "Select your years of experience.";
   return errors;
 }
@@ -99,7 +103,7 @@ export function EnquiryModal() {
             aria-labelledby="enquiry-modal-title"
             {...panelMotion}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex h-[92svh] w-full max-w-lg flex-col overflow-hidden rounded-t-card-lg bg-card shadow-card-hover sm:h-auto sm:max-h-[85svh] sm:rounded-card-lg"
+            className="relative flex h-[92svh] w-full max-w-lg flex-col overflow-hidden rounded-t-card-lg bg-card shadow-card-hover sm:h-[min(42rem,85svh)] sm:rounded-card-lg"
           >
             <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-ink/15 sm:hidden" />
 
@@ -114,7 +118,11 @@ export function EnquiryModal() {
 
             {/* Mounted fresh every time the modal opens, so form state
                 always starts empty without needing to reset it in an effect. */}
-            <EnquiryFormBody resource={resource} resourceFile={resourceFile} onClose={close} />
+            <EnquiryFormBody
+              resource={resource}
+              resourceFile={resourceFile}
+              onClose={close}
+            />
           </motion.div>
         </div>
       )}
@@ -131,13 +139,12 @@ function EnquiryFormBody({
   resourceFile?: string;
   onClose: () => void;
 }) {
+  const router = useRouter();
   const firstFieldRef = useRef<HTMLInputElement>(null);
-  const downloadTriggeredRef = useRef(false);
 
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -180,31 +187,29 @@ function EnquiryFormBody({
         }),
       });
       if (!response.ok) throw new Error("Request failed");
-      setSubmitted(true);
+
+      const params = new URLSearchParams();
+      if (resource) params.set("resource", resource);
+      if (resourceFile) params.set("file", resourceFile);
+      onClose();
+      router.push(`/thank-you${params.size ? `?${params.toString()}` : ""}`);
+      // Stays "submitting" intentionally — the page is navigating away, so
+      // there's no form left to re-enable.
     } catch {
       setSubmitError(
-        "Something went wrong sending your enquiry. Please try again, or email us directly."
+        "Something went wrong sending your enquiry. Please try again, or email us directly.",
       );
-    } finally {
       setSubmitting(false);
     }
-  }
-
-  if (submitted) {
-    return (
-      <SubmittedPanel
-        resource={resource}
-        resourceFile={resourceFile}
-        downloadTriggeredRef={downloadTriggeredRef}
-        onClose={onClose}
-      />
-    );
   }
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="shrink-0 px-6 pt-4 sm:px-8 sm:pt-8">
-        <h2 id="enquiry-modal-title" className="text-xl font-bold text-ink sm:text-2xl">
+        <h2
+          id="enquiry-modal-title"
+          className="text-xl font-bold text-ink sm:text-2xl"
+        >
           {resourceFile ? "Get your free download" : "Enquire now"}
         </h2>
         <p className="mt-1.5 text-sm text-ink/60">
@@ -220,7 +225,7 @@ function EnquiryFormBody({
       </div>
 
       <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5 sm:px-8">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-5 sm:px-8">
           <div className="flex flex-col gap-4">
             <Field label="Full name" error={errors.fullName}>
               <input
@@ -268,6 +273,18 @@ function EnquiryFormBody({
                 />
               </div>
             </Field>
+
+            <label className="flex items-start gap-3 rounded-xl border border-ink/15 bg-paper p-3.5">
+              <input
+                type="checkbox"
+                checked={form.whatsappOptIn}
+                onChange={(e) => updateField("whatsappOptIn", e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-cobalt"
+              />
+              <span className="text-sm text-ink/70">
+                Yes, send me free resources, tips and updates on WhatsApp.
+              </span>
+            </label>
 
             <Field label="Current role / field" error={errors.currentRole}>
               <input
@@ -328,7 +345,9 @@ function EnquiryFormBody({
               />
             </Field>
 
-            {submitError && <p className="text-sm text-red-600">{submitError}</p>}
+            {submitError && (
+              <p className="text-sm text-red-600">{submitError}</p>
+            )}
           </div>
         </div>
 
@@ -342,74 +361,6 @@ function EnquiryFormBody({
           </button>
         </div>
       </form>
-    </div>
-  );
-}
-
-function SubmittedPanel({
-  resource,
-  resourceFile,
-  downloadTriggeredRef,
-  onClose,
-}: {
-  resource?: string;
-  resourceFile?: string;
-  downloadTriggeredRef: React.RefObject<boolean>;
-  onClose: () => void;
-}) {
-  useEffect(() => {
-    if (!resourceFile || downloadTriggeredRef.current) return;
-    downloadTriggeredRef.current = true;
-    const link = document.createElement("a");
-    link.href = resourceFile;
-    link.download = "";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  }, [resourceFile, downloadTriggeredRef]);
-
-  return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-8 text-center sm:px-8">
-      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cobalt-pale text-navy">
-        <CheckIcon className="h-6 w-6" />
-      </span>
-      <h2 className="mt-5 text-xl font-bold text-ink">Thank you</h2>
-      {resourceFile ? (
-        <>
-          <p className="mt-2 max-w-sm text-sm text-ink/60">
-            Your download should start automatically. We&apos;ll also follow
-            up by email within 24–48 hours.
-          </p>
-          <a
-            href={resourceFile}
-            download
-            className="mt-6 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-ink"
-          >
-            Download {resource ?? "your resource"}
-          </a>
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-3 text-sm font-semibold text-ink/50 hover:text-ink"
-          >
-            Close
-          </button>
-        </>
-      ) : (
-        <>
-          <p className="mt-2 max-w-sm text-sm text-ink/60">
-            We&apos;ve got your enquiry. We&apos;ll get back to you within
-            24–48 hours with next steps.
-          </p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-6 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white"
-          >
-            Close
-          </button>
-        </>
-      )}
     </div>
   );
 }
@@ -432,9 +383,13 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-ink/80">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-ink/80">
+        {label}
+      </span>
       {children}
-      {error && <span className="mt-1 block text-xs text-red-600">{error}</span>}
+      {error && (
+        <span className="mt-1 block text-xs text-red-600">{error}</span>
+      )}
     </label>
   );
 }

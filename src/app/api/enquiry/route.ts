@@ -1,13 +1,6 @@
 import { NextResponse } from "next/server";
 
-const REQUIRED_FIELDS = [
-  "fullName",
-  "email",
-  "phone",
-  "currentCountry",
-  "currentRole",
-  "experience",
-] as const;
+const REQUIRED_FIELDS = ["fullName", "email", "phone", "currentRole", "experience"] as const;
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
