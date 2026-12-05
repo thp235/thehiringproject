@@ -2,11 +2,9 @@
 
 import { PillButton } from "@/components/ui/pill-button";
 import { MockPhoto } from "@/components/ui/mock-photo";
-import { useEnquiry } from "@/lib/enquiry-context";
+import { calendlyUrl } from "@/data/content";
 
 export function SplitCards() {
-  const { open } = useEnquiry();
-
   return (
     <section className="overflow-x-clip px-5 py-16 sm:px-6 sm:py-20 md:px-10 lg:py-32">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2">
@@ -26,8 +24,8 @@ export function SplitCards() {
             </div>
           </div>
           <div className="mt-10">
-            <PillButton onClick={() => open()} variant="white">
-              Enquire now
+            <PillButton href={calendlyUrl} variant="white">
+              Book a free call
             </PillButton>
           </div>
         </div>

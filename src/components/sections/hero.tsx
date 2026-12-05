@@ -16,8 +16,7 @@ import {
 import { fanCard } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { usePointerCoarse } from "@/lib/use-pointer-coarse";
-import { useEnquiry } from "@/lib/enquiry-context";
-import { heroTags } from "@/data/content";
+import { heroTags, calendlyUrl } from "@/data/content";
 
 // MOCK — replace the two photo slots with real photos (Unsplash/Pexels)
 const heroCardsDesktop = [
@@ -61,7 +60,6 @@ export function Hero() {
   const reduced = usePrefersReducedMotion();
   const isTouch = usePointerCoarse();
   const ref = useRef<HTMLDivElement>(null);
-  const { open } = useEnquiry();
 
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
@@ -110,8 +108,8 @@ export function Hero() {
           transition={{ delay: 0.65, duration: 0.6 }}
           className="mt-8 flex w-full max-w-xs flex-col items-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4"
         >
-          <PillButton onClick={() => open()} className="w-full sm:w-auto">
-            Enquire now
+          <PillButton href={calendlyUrl} className="w-full sm:w-auto">
+            Book a free call
           </PillButton>
           <PillButton href="#how-it-works" variant="secondary">
             How it works

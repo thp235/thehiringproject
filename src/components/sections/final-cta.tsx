@@ -2,11 +2,9 @@
 
 import { SplitHeadline } from "@/components/ui/split-headline";
 import { PillButton } from "@/components/ui/pill-button";
-import { useEnquiry } from "@/lib/enquiry-context";
+import { calendlyUrl } from "@/data/content";
 
 export function FinalCTA() {
-  const { open } = useEnquiry();
-
   return (
     <section className="overflow-x-clip px-5 py-16 sm:px-6 sm:py-20 md:px-10 lg:py-32">
       <div className="mx-auto max-w-5xl rounded-card-lg bg-navy px-6 py-16 text-center text-white sm:px-10 sm:py-20">
@@ -21,8 +19,8 @@ export function FinalCTA() {
           work out the next step.
         </p>
         <div className="mt-8 flex justify-center">
-          <PillButton onClick={() => open()} variant="white" className="w-full sm:w-auto">
-            Enquire now
+          <PillButton href={calendlyUrl} variant="white" className="w-full sm:w-auto">
+            Book a free call
           </PillButton>
         </div>
       </div>

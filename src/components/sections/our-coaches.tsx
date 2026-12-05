@@ -5,12 +5,9 @@ import { SplitHeadline } from "@/components/ui/split-headline";
 import { PillButton } from "@/components/ui/pill-button";
 import { HandshakeIcon } from "@/components/ui/icons";
 import { viewportOnce } from "@/lib/motion";
-import { useEnquiry } from "@/lib/enquiry-context";
-import { coachesInfo } from "@/data/content";
+import { coachesInfo, calendlyUrl } from "@/data/content";
 
 export function OurCoaches() {
-  const { open } = useEnquiry();
-
   return (
     <section id="coaches" className="overflow-x-clip px-5 py-16 sm:px-6 sm:py-20 md:px-10 lg:py-32">
       <motion.div
@@ -36,8 +33,8 @@ export function OurCoaches() {
           ))}
         </div>
         <div className="mt-8">
-          <PillButton onClick={() => open()} variant="white">
-            Enquire now
+          <PillButton href={calendlyUrl} variant="white">
+            Book a free call
           </PillButton>
         </div>
       </motion.div>

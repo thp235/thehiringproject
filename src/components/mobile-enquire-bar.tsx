@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEnquiry } from "@/lib/enquiry-context";
+import { calendlyUrl } from "@/data/content";
 
-/** Sticky "Enquire now" pill shown on mobile/tablet once the visitor scrolls
- * past the hero. Hides while the enquiry form is open or the footer is in
- * view, so it never sits on top of form fields or the footer content. */
+/** Sticky "Book a free call" pill shown on mobile/tablet once the visitor
+ * scrolls past the hero. Hides while the enquiry form is open or the footer
+ * is in view, so it never sits on top of form fields or the footer content. */
 export function MobileEnquireBar() {
-  const { open, isOpen: formOpen } = useEnquiry();
+  const { isOpen: formOpen } = useEnquiry();
   const [pastHero, setPastHero] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
 
@@ -45,13 +46,14 @@ export function MobileEnquireBar() {
           className="fixed inset-x-4 bottom-4 z-40 lg:hidden"
           style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         >
-          <button
-            type="button"
-            onClick={() => open()}
+          <a
+            href={calendlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="block w-full rounded-full bg-navy px-6 py-3.5 text-center text-sm font-semibold text-white shadow-card-hover active:scale-[0.98]"
           >
-            Enquire now
-          </button>
+            Book a free call
+          </a>
         </motion.div>
       )}
     </AnimatePresence>

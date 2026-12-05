@@ -61,30 +61,27 @@ function dialCodeFor(iso: string) {
 /** window.innerHeight/innerWidth always reflect the real visible viewport —
  * unlike the dvh/svh CSS units, which some mobile/in-app-browser engines
  * don't support (silently dropping the declaration and leaving the modal
- * unbounded, which is what let it clip and let the page scroll behind it). */
+ * unbounded, which is what let it clip and let the page scroll behind it).
+ *
+ * Deliberately NOT using window.visualViewport here: it shrinks the moment
+ * the on-screen keyboard opens, which was making the whole panel resize
+ * (feeling like it "slides") every time a field was focused. Keeping the
+ * panel height fixed to the layout viewport means a field hidden behind the
+ * keyboard is reached by scrolling the fields list instead, which users can
+ * do with a normal touch/trackpad scroll. */
 function useViewportSize() {
   const [size, setSize] = useState(() => ({
     width: typeof window !== "undefined" ? window.innerWidth : 1280,
-    height:
-      typeof window !== "undefined"
-        ? window.visualViewport?.height ?? window.innerHeight
-        : 900,
+    height: typeof window !== "undefined" ? window.innerHeight : 900,
   }));
 
   useEffect(() => {
     function update() {
-      setSize({
-        width: window.innerWidth,
-        height: window.visualViewport?.height ?? window.innerHeight,
-      });
+      setSize({ width: window.innerWidth, height: window.innerHeight });
     }
     update();
     window.addEventListener("resize", update);
-    window.visualViewport?.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("resize", update);
-      window.visualViewport?.removeEventListener("resize", update);
-    };
+    return () => window.removeEventListener("resize", update);
   }, []);
 
   return size;

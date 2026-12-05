@@ -6,14 +6,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Logo } from "@/components/ui/logo";
 import { PillButton } from "@/components/ui/pill-button";
 import { CloseIcon } from "@/components/ui/icons";
-import { useEnquiry } from "@/lib/enquiry-context";
-import { navLinks } from "@/data/content";
+import { navLinks, calendlyUrl } from "@/data/content";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pushedHistory = useRef(false);
-  const { open } = useEnquiry();
 
   useEffect(() => {
     function onScroll() {
@@ -93,8 +91,8 @@ export function Nav() {
         </ul>
 
         <div className="hidden lg:block">
-          <PillButton onClick={() => open()} className="px-5 py-2.5 text-sm">
-            Enquire now
+          <PillButton href={calendlyUrl} className="px-5 py-2.5 text-sm">
+            Book a free call
           </PillButton>
         </div>
 
@@ -123,7 +121,6 @@ export function Nav() {
 }
 
 function MobileMenuSheet({ onClose }: { onClose: () => void }) {
-  const { open } = useEnquiry();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -198,16 +195,15 @@ function MobileMenuSheet({ onClose }: { onClose: () => void }) {
       </ul>
 
       <div className="px-6 pb-8">
-        <button
-          type="button"
-          onClick={() => {
-            onClose();
-            open();
-          }}
+        <Link
+          href={calendlyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onClose}
           className="block w-full rounded-full bg-cobalt px-6 py-4 text-center text-base font-semibold text-white"
         >
-          Enquire now
-        </button>
+          Book a free call
+        </Link>
       </div>
     </motion.div>
   );

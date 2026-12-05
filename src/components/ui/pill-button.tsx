@@ -62,6 +62,9 @@ export function PillButton(props: PillButtonProps) {
         <Link
           ref={ref}
           href={props.href}
+          {...(props.href.startsWith("http")
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           className={`${base} ${styles} ${className}`}

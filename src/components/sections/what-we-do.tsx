@@ -8,7 +8,7 @@ import { MockPhoto } from "@/components/ui/mock-photo";
 import { ResumeMock, LinkedInHeaderMock, JobListingMock } from "@/components/ui/mock-ui-cards";
 import { FloatingTag } from "@/components/ui/floating-tag";
 import { viewportOnce } from "@/lib/motion";
-import { useEnquiry } from "@/lib/enquiry-context";
+import { calendlyUrl } from "@/data/content";
 
 const stackCards = [
   { id: "resume", node: <ResumeMock />, rotate: -6, x: 0, y: 0 },
@@ -45,8 +45,6 @@ const stackCards = [
 ];
 
 export function WhatWeDo() {
-  const { open } = useEnquiry();
-
   return (
     <section className="overflow-x-clip px-5 py-16 sm:px-6 sm:py-20 md:px-10 lg:py-32">
       <div className="mx-auto flex max-w-7xl flex-col gap-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-10">
@@ -71,8 +69,8 @@ export function WhatWeDo() {
             you.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-            <PillButton onClick={() => open()} className="w-full sm:w-auto">
-              Enquire now
+            <PillButton href={calendlyUrl} className="w-full sm:w-auto">
+              Book a free call
             </PillButton>
             <PillButton href="#how-it-works" variant="secondary">
               See how it works
