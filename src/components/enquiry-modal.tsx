@@ -58,19 +58,71 @@ function dialCodeFor(iso: string) {
   return countryCodes.find((c) => c.iso === iso)?.dial ?? "+61";
 }
 
+/** window.innerHeight/innerWidth always reflect the real visible viewport —
+ * unlike the dvh/svh CSS units, which some mobile/in-app-browser engines
+ * don't support (silently dropping the declaration and leaving the modal
+ * unbounded, which is what let it clip and let the page scroll behind it). */
+function useViewportSize() {
+  const [size, setSize] = useState(() => ({
+    width: typeof window !== "undefined" ? window.innerWidth : 1280,
+    height:
+      typeof window !== "undefined"
+        ? window.visualViewport?.height ?? window.innerHeight
+        : 900,
+  }));
+
+  useEffect(() => {
+    function update() {
+      setSize({
+        width: window.innerWidth,
+        height: window.visualViewport?.height ?? window.innerHeight,
+      });
+    }
+    update();
+    window.addEventListener("resize", update);
+    window.visualViewport?.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.visualViewport?.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return size;
+}
+
 export function EnquiryModal() {
   const { isOpen, resource, resourceFile, close } = useEnquiry();
   const reduced = usePrefersReducedMotion();
+  const { width, height } = useViewportSize();
+  const isDesktop = width >= 640;
+  const panelHeight = isDesktop
+    ? Math.min(672, Math.round(height * 0.85))
+    : Math.round(height * 0.92);
 
   useEffect(() => {
     if (!isOpen) return;
-    document.body.style.overflow = "hidden";
+    // iOS Safari ignores `overflow: hidden` on body while a touch scroll is
+    // already in progress — pinning it with `position: fixed` is the only
+    // reliable cross-browser way to stop the page scrolling behind the modal.
+    const scrollY = window.scrollY;
+    const { style } = document.body;
+    style.position = "fixed";
+    style.top = `-${scrollY}px`;
+    style.left = "0";
+    style.right = "0";
+    style.overflow = "hidden";
+
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") close();
     }
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      style.position = "";
+      style.top = "";
+      style.left = "";
+      style.right = "";
+      style.overflow = "";
+      window.scrollTo(0, scrollY);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [isOpen, close]);
@@ -93,7 +145,8 @@ export function EnquiryModal() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={close}
-            className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
+            onTouchMove={(e) => e.preventDefault()}
+            className="absolute inset-0 touch-none overscroll-contain bg-ink/40 backdrop-blur-sm"
             aria-hidden
           />
 
@@ -103,7 +156,8 @@ export function EnquiryModal() {
             aria-labelledby="enquiry-modal-title"
             {...panelMotion}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex h-[92svh] w-full max-w-lg flex-col overflow-hidden rounded-t-card-lg bg-card shadow-card-hover sm:h-[min(42rem,85svh)] sm:rounded-card-lg"
+            style={{ height: panelHeight }}
+            className="relative flex w-full max-w-lg flex-col overflow-hidden overscroll-contain rounded-t-card-lg bg-card shadow-card-hover sm:rounded-card-lg"
           >
             <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-ink/15 sm:hidden" />
 

@@ -388,19 +388,7 @@ export const toolDockItems = [
 ];
 
 export const contactEmail = "support@thehiringproject.co";
-
-export const socialLinks = [
-  {
-    id: "instagram",
-    label: "Instagram",
-    href: "https://www.instagram.com/thehiringproject_",
-  },
-  {
-    id: "linkedin",
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/the-hiringproject/",
-  },
-];
+export const contactPhone = "+61 3 4708 4182";
 
 export const footerColumns = [
   {

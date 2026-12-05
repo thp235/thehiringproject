@@ -3,25 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
-import { ChevronDownIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/icons";
-import { footerColumns, socialLinks } from "@/data/content";
-
-const socialIcons = { instagram: InstagramIcon, linkedin: LinkedinIcon };
-
-function SocialIcon({ id, label, href }: { id: string; label: string; href: string }) {
-  const Icon = socialIcons[id as keyof typeof socialIcons];
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 text-ink/60 transition-colors hover:border-cobalt hover:text-cobalt"
-    >
-      <Icon className="h-4 w-4" />
-    </a>
-  );
-}
+import { ChevronDownIcon } from "@/components/ui/icons";
+import { footerColumns, contactEmail, contactPhone } from "@/data/content";
 
 export function Footer() {
   return (
@@ -34,10 +17,19 @@ export function Footer() {
               Helping ambitious professionals become ready for the
               opportunities they deserve.
             </p>
-            <div className="mt-6 flex gap-3">
-              {socialLinks.map((social) => (
-                <SocialIcon key={social.id} id={social.id} label={social.label} href={social.href} />
-              ))}
+            <div className="mt-6 flex flex-col gap-2 text-sm">
+              <a
+                href={`tel:${contactPhone.replace(/\s+/g, "")}`}
+                className="font-medium text-ink/70 transition-colors hover:text-cobalt"
+              >
+                {contactPhone}
+              </a>
+              <a
+                href={`mailto:${contactEmail}`}
+                className="font-medium text-ink/70 transition-colors hover:text-cobalt"
+              >
+                {contactEmail}
+              </a>
             </div>
           </div>
 
