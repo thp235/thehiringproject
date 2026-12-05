@@ -2,7 +2,7 @@ import Script from "next/script";
 
 // [PLACEHOLDER] Meta Pixel ID — replace if this ever needs to move to a
 // different ad account. Currently: The Hiring Project's pixel.
-const PIXEL_ID = "1197862049584075";
+const PIXEL_ID = "1775976414114255";
 
 /** Meta (Facebook/Instagram) Pixel — loads on every route. */
 export function MetaPixel() {
