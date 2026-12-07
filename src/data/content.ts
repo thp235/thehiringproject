@@ -354,6 +354,48 @@ export const testimonials = [
     quote:
       "What stood out was the coaches themselves. They knew the recruitment process inside out, and they genuinely cared. At a point when I was losing confidence, they kept me focused and honest about what needed to change. It never felt like a course. It felt like having someone in my corner.",
   },
+  {
+    id: "rohit",
+    name: "Rohit Pathak",
+    category: "Resume & recruitment flow",
+    quote:
+      "Connecting the recruiter and job seekers is not an easy task. But The Hiring Project has helped me a lot throughout the process — from understanding the recruitment flow to making a strong resume, which helped me get shortlisted at a very early stage. You have been a great mentor.",
+  },
+  {
+    id: "teja",
+    name: "Teja Sri",
+    category: "Career transition",
+    quote:
+      "My mentor is one such person I wish every career aspirant could interact with — a rare gem whose determination and knowledge help people excel in their careers. Her guidance and vision helped me through my career transition with The Hiring Project. She has only one motive: to see 10X growth in her client's professional journey.",
+  },
+  {
+    id: "rishi",
+    name: "Rishi Pandey",
+    category: "Resume & LinkedIn",
+    quote:
+      "My mentor is really aware of what's needed in the industry and understands the capabilities of the mentored end. Through The Hiring Project, I gained complete clarity on the recruitment process, built the right skills, improved my resume and LinkedIn profile, and received honest, actionable feedback every step of the way.",
+  },
+  {
+    id: "mohit",
+    name: "Mohit Sharma",
+    category: "Industry insights",
+    quote:
+      "My mentor has a sound knowledge of diverse industries and job market requirements. They're an active listener, and their ability to give constructive, honest feedback helps a lot. The Hiring Project, under their guidance, gave me the right direction, industry insights and practical support to build a strong professional portfolio.",
+  },
+  {
+    id: "mohit-patel",
+    name: "Mohit Patel",
+    category: "Resume & recruitment",
+    quote:
+      "Connecting the recruiter and job seekers is not an easy task. The Hiring Project helped me understand the recruitment process and build a strong resume, which got me shortlisted at a very early stage. I'm a big fan of The Hiring Project — you have been a great mentor.",
+  },
+  {
+    id: "karandheer",
+    name: "Karandheer Malik",
+    category: "Career transition",
+    quote:
+      "My industry mentor was a natural coach and a great guide — proactively connecting, listening carefully and honing in on the tiniest of threads. During my journey with The Hiring Project, their support helped me gain practical clarity, build the right skills and confidently navigate my career transition. They helped me understand the recruitment process, improve my resume, strengthen my LinkedIn profile and get shortlisted for opportunities at a much earlier stage.",
+  },
 ];
 
 export const resourceItems = [
