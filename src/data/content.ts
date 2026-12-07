@@ -398,6 +398,39 @@ export const testimonials = [
   },
 ];
 
+export const screenshotTestimonials = [
+  {
+    id: "ss-mohit-sharma",
+    name: "Mohit Sharma",
+    platform: "LinkedIn",
+    image: "/testimonials/mohit-sharma.png",
+  },
+  {
+    id: "ss-mohit-patel",
+    name: "Mohit Patel",
+    platform: "WhatsApp",
+    image: "/testimonials/mohit-patel.png",
+  },
+  {
+    id: "ss-teja-sri",
+    name: "Teja Sri",
+    platform: "LinkedIn",
+    image: "/testimonials/teja-sri.png",
+  },
+  {
+    id: "ss-karandheer-malik",
+    name: "Karandheer Malik",
+    platform: "LinkedIn",
+    image: "/testimonials/karandheer-malik.png",
+  },
+  {
+    id: "ss-rishi-pandey",
+    name: "Rishi Pandey",
+    platform: "LinkedIn",
+    image: "/testimonials/rishi-pandey.png",
+  },
+];
+
 export const resourceItems = [
   {
     id: "resume-template",
