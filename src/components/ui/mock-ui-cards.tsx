@@ -132,7 +132,6 @@ export function AssessmentScoreMock({ className = "" }: { className?: string }) 
       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
         <div className="h-full w-[91%] rounded-full bg-cobalt" />
       </div>
-      <p className="mt-1.5 text-center text-[8px] text-ink/60">Illustrative example</p>
     </MockShell>
   );
 }

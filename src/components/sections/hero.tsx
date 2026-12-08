@@ -100,7 +100,7 @@ export function Hero() {
         >
           Talent is everywhere. Knowing how to position it is what makes the
           difference. We help ambitious professionals become job-ready for
-          careers abroad.
+          careers in Australia.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -163,6 +163,10 @@ export function Hero() {
             );
           })}
         </motion.div>
+
+        <p className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[11px] text-ink/40">
+          Illustrative example
+        </p>
 
         {/* 2 floating tags on mobile, safely inset; all 4 from sm+ */}
         <div className="absolute left-0 top-0">

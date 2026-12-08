@@ -14,8 +14,11 @@ const avatarTones = [
   "bg-cobalt text-white",
 ];
 
+const MOBILE_LIMIT = 6;
+
 export function Testimonials() {
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   return (
     <section id="stories" className="overflow-x-clip px-5 py-16 sm:px-6 sm:py-20 md:px-10 lg:py-32">
@@ -32,34 +35,27 @@ export function Testimonials() {
         </p>
       </div>
 
-      <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Desktop / tablet: show all */}
+      <div className="mx-auto mt-12 hidden max-w-6xl grid-cols-2 gap-6 sm:grid lg:grid-cols-3">
         {testimonials.map((item, index) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewportOnce}
-            whileHover={{ y: -6 }}
-            transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
-            className="flex flex-col rounded-card-lg bg-card p-7 shadow-card"
-          >
-            <span className="font-accent text-5xl leading-none text-cobalt/50">&ldquo;</span>
-            <p className="-mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink/80">
-              {item.quote}
-            </p>
-            <div className="mt-6 flex items-center gap-3 border-t border-ink/5 pt-5">
-              <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${avatarTones[index % avatarTones.length]}`}
-              >
-                {item.name[0]}
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-ink">{item.name}</p>
-                <p className="text-xs font-medium text-cobalt-hover">{item.category}</p>
-              </div>
-            </div>
-          </motion.div>
+          <TestimonialCard key={item.id} item={item} index={index} />
         ))}
+      </div>
+
+      {/* Mobile: show first 6 with "Show all" toggle */}
+      <div className="mt-12 flex flex-col gap-6 sm:hidden">
+        {(showAll ? testimonials : testimonials.slice(0, MOBILE_LIMIT)).map((item, index) => (
+          <TestimonialCard key={item.id} item={item} index={index} />
+        ))}
+        {testimonials.length > MOBILE_LIMIT && !showAll && (
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="mx-auto rounded-full border border-ink/15 px-6 py-3 text-sm font-semibold text-ink/70 transition-colors hover:border-cobalt hover:text-cobalt"
+          >
+            Show all {testimonials.length} stories
+          </button>
+        )}
       </div>
 
       {/* Screenshot testimonials */}
@@ -70,35 +66,40 @@ export function Testimonials() {
         </h3>
       </div>
 
-      <div className="mx-auto mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3" style={{ maxWidth: "72rem" }}>
+      {/* Desktop / tablet: masonry grid */}
+      <div className="mx-auto mt-12 hidden columns-2 gap-6 sm:block lg:columns-3" style={{ maxWidth: "72rem" }}>
         {screenshotTestimonials.map((item, index) => (
-          <motion.button
+          <ScreenshotCard key={item.id} item={item} index={index} onOpen={setLightbox} />
+        ))}
+      </div>
+
+      {/* Mobile: horizontal swipe carousel */}
+      <div className="-mx-5 mt-12 flex gap-4 overflow-x-auto px-5 pb-2 sm:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ scrollSnapType: "x mandatory" }}>
+        {screenshotTestimonials.map((item) => (
+          <button
             key={item.id}
             type="button"
             onClick={() => setLightbox(item.image)}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewportOnce}
-            transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
-            className="group mb-6 block w-full break-inside-avoid overflow-hidden rounded-card-lg bg-card shadow-card transition-shadow hover:shadow-card-hover"
+            style={{ scrollSnapAlign: "start" }}
+            className="w-[75%] shrink-0 overflow-hidden rounded-card-lg bg-card shadow-card"
           >
             <Image
               src={item.image}
               alt={`${item.name} testimonial on ${item.platform}`}
-              width={600}
-              height={800}
-              className="w-full transition-transform duration-300 group-hover:scale-[1.02]"
+              width={400}
+              height={500}
+              className="w-full"
             />
-            <div className="flex items-center gap-2 px-5 py-4">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-semibold text-white">
+            <div className="flex items-center gap-2 px-4 py-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-[10px] font-semibold text-white">
                 {item.name[0]}
               </span>
-              <span className="text-sm font-semibold text-ink">{item.name}</span>
-              <span className="ml-auto rounded-full bg-cobalt-pale px-2.5 py-1 text-xs font-medium text-navy">
+              <span className="text-xs font-semibold text-ink">{item.name}</span>
+              <span className="ml-auto rounded-full bg-cobalt-pale px-2 py-0.5 text-[10px] font-medium text-navy">
                 {item.platform}
               </span>
             </div>
-          </motion.button>
+          </button>
         ))}
       </div>
 
@@ -118,7 +119,7 @@ export function Testimonials() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative max-h-[90vh] max-w-lg overflow-hidden rounded-card-lg bg-card shadow-card-hover"
+              className="relative max-h-[90vh] max-w-lg overflow-auto rounded-card-lg bg-card shadow-card-hover"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -141,5 +142,73 @@ export function Testimonials() {
         )}
       </AnimatePresence>
     </section>
+  );
+}
+
+function TestimonialCard({ item, index }: { item: (typeof testimonials)[number]; index: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={viewportOnce}
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
+      className="flex flex-col rounded-card-lg bg-card p-7 shadow-card"
+    >
+      <span className="font-accent text-5xl leading-none text-cobalt/50">&ldquo;</span>
+      <p className="-mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink/80">
+        {item.quote}
+      </p>
+      <div className="mt-6 flex items-center gap-3 border-t border-ink/5 pt-5">
+        <span
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${avatarTones[index % avatarTones.length]}`}
+        >
+          {item.name[0]}
+        </span>
+        <div>
+          <p className="text-sm font-semibold text-ink">{item.name}</p>
+          <p className="text-xs font-medium text-cobalt-hover">{item.category}</p>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+function ScreenshotCard({
+  item,
+  index,
+  onOpen,
+}: {
+  item: (typeof screenshotTestimonials)[number];
+  index: number;
+  onOpen: (src: string) => void;
+}) {
+  return (
+    <motion.button
+      type="button"
+      onClick={() => onOpen(item.image)}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={viewportOnce}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
+      className="group mb-6 block w-full break-inside-avoid overflow-hidden rounded-card-lg bg-card shadow-card transition-shadow hover:shadow-card-hover"
+    >
+      <Image
+        src={item.image}
+        alt={`${item.name} testimonial on ${item.platform}`}
+        width={600}
+        height={800}
+        className="w-full transition-transform duration-300 group-hover:scale-[1.02]"
+      />
+      <div className="flex items-center gap-2 px-5 py-4">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-semibold text-white">
+          {item.name[0]}
+        </span>
+        <span className="text-sm font-semibold text-ink">{item.name}</span>
+        <span className="ml-auto rounded-full bg-cobalt-pale px-2.5 py-1 text-xs font-medium text-navy">
+          {item.platform}
+        </span>
+      </div>
+    </motion.button>
   );
 }

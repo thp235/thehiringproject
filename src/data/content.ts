@@ -82,12 +82,12 @@ export const jobReadyProgramTabs = [
 ] as const;
 
 export const whatYouGetItems = [
-  "1:1 guidance",
-  "Resume and LinkedIn reviews",
-  "Australian market insights",
-  "Recruiter outreach templates",
-  "Mock interviews with feedback",
-  "Ongoing support through your program",
+  "Personalised 1:1 career coaching",
+  "ATS-friendly resume & LinkedIn optimisation",
+  "Australian job market insights & hidden job market strategies",
+  "Recruiter outreach, networking & referral strategies",
+  "Mock interviews with personalised feedback",
+  "Practical job search strategies & ongoing mentor support",
 ];
 
 export const questionsWeHear = [
@@ -163,7 +163,7 @@ export const ourStory = {
   pullQuote: "So we built The Hiring Project to give them one.",
   whereWeAreGoing: {
     heading: "Where we are, and where we're going",
-    body: "We've worked with thousands of professionals and helped several candidates land professional roles in Australia — people who once felt invisible and are now building the careers they crossed the world for. And we're just getting started: our goal is a world where talent never goes unseen.",
+    body: "We've worked with professionals across industries and helped candidates land roles in Australia — people who once felt invisible and are now building the careers they crossed the world for. And we're just getting started: our goal is a world where talent never goes unseen.",
   },
 };
 
@@ -171,7 +171,7 @@ export const coachesInfo = {
   eyebrow: "Our coaches",
   headline: "Built by people who've sat on the other side of the table",
   paragraphs: [
-    "Our coaches bring 10 to 15+ years in recruitment, hiring and career coaching, with advanced degrees up to PhD level. They have spent their careers deciding who gets hired, and helping professionals on this exact journey get there.",
+    "Our coaches bring years of experience in recruitment, hiring and career coaching. They have spent their careers deciding who gets hired, and helping professionals on this exact journey get there.",
     "They know what a recruiter notices in the first few seconds, what makes a shortlist, and what makes a candidate easy to say yes to. That's the knowledge we put in your hands.",
   ],
 };
@@ -355,13 +355,6 @@ export const testimonials = [
       "What stood out was the coaches themselves. They knew the recruitment process inside out, and they genuinely cared. At a point when I was losing confidence, they kept me focused and honest about what needed to change. It never felt like a course. It felt like having someone in my corner.",
   },
   {
-    id: "rohit",
-    name: "Rohit Pathak",
-    category: "Resume & recruitment flow",
-    quote:
-      "Connecting the recruiter and job seekers is not an easy task. But The Hiring Project has helped me a lot throughout the process — from understanding the recruitment flow to making a strong resume, which helped me get shortlisted at a very early stage. You have been a great mentor.",
-  },
-  {
     id: "teja",
     name: "Teja Sri",
     category: "Career transition",
@@ -487,9 +480,9 @@ export const footerColumns = [
   {
     title: "Resources",
     links: [
-      { label: "Resume checklist", href: "#resources" },
-      { label: "LinkedIn audit sheet", href: "#resources" },
-      { label: "Recruiter message templates", href: "#resources" },
+      { label: "Resume template", href: "#resources" },
+      { label: "LinkedIn template", href: "#resources" },
+      { label: "SEEK template", href: "#resources" },
     ],
   },
   {
