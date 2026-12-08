@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { placementLogos } from "@/data/content";
 
 function LogoRow() {
@@ -8,14 +7,14 @@ function LogoRow() {
       {placementLogos.map((logo) => (
         <span
           key={logo.id}
-          className="flex h-16 w-36 shrink-0 items-center justify-center px-4 sm:h-20 sm:w-44"
+          className="flex h-20 w-48 shrink-0 items-center justify-center px-6 sm:h-24 sm:w-56 lg:h-28 lg:w-64"
         >
           <Image
             src={logo.image}
             alt={logo.name}
-            width={160}
-            height={80}
-            className="max-h-12 w-auto object-contain opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:max-h-14"
+            width={220}
+            height={110}
+            className="max-h-16 w-auto object-contain sm:max-h-20 lg:max-h-24"
           />
         </span>
       ))}
@@ -25,16 +24,17 @@ function LogoRow() {
 
 export function PlacementLogos() {
   return (
-    <section className="overflow-x-clip px-5 py-12 sm:px-6 sm:py-16 md:px-10">
-      <div className="mx-auto max-w-3xl text-center">
-        <Eyebrow>Where our clients work</Eyebrow>
-        <p className="mt-3 text-base text-ink/60">
-          Our clients have been placed at leading companies across Australia
-        </p>
-      </div>
+    <section className="overflow-x-clip py-10 sm:py-14 lg:py-16">
+      <p className="mb-8 text-center text-sm font-semibold uppercase tracking-widest text-ink/40 sm:mb-10 sm:text-base">
+        Our clients have been placed at
+      </p>
 
-      <div className="marquee-group relative mx-auto mt-10 overflow-hidden">
-        <div className="marquee-track flex w-max items-center gap-6">
+      <div className="logo-marquee relative mx-auto overflow-hidden">
+        {/* Edge fade masks */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-paper to-transparent sm:w-28 lg:w-40" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-paper to-transparent sm:w-28 lg:w-40" />
+
+        <div className="logo-marquee-track flex w-max items-center">
           <LogoRow />
           <LogoRow />
         </div>

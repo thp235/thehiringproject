@@ -27,6 +27,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <PlacementLogos />
         <WhatWeDo />
         <QuestionsWeHear />
         <StatementScene />
@@ -35,7 +36,6 @@ export default function Home() {
         <OurStory />
         <BeyondJobSearch />
         <Testimonials />
-        <PlacementLogos />
         <Resources />
         <ToolsDock />
         <OurCoaches />
