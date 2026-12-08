@@ -9,6 +9,7 @@ import { Community } from "@/components/sections/community";
 import { OurStory } from "@/components/sections/our-story";
 import { BeyondJobSearch } from "@/components/sections/beyond-job-search";
 import { Testimonials } from "@/components/sections/testimonials";
+import { PlacementLogos } from "@/components/sections/placement-logos";
 import { Resources } from "@/components/sections/resources";
 import { ToolsDock } from "@/components/sections/tools-dock";
 import { OurCoaches } from "@/components/sections/our-coaches";
@@ -34,6 +35,7 @@ export default function Home() {
         <OurStory />
         <BeyondJobSearch />
         <Testimonials />
+        <PlacementLogos />
         <Resources />
         <ToolsDock />
         <OurCoaches />

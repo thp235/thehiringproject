@@ -424,6 +424,19 @@ export const screenshotTestimonials = [
   },
 ];
 
+export const placementLogos = [
+  { id: "cimic", name: "CIMIC", image: "/logos/cimic.png" },
+  { id: "laing-orourke", name: "Laing O'Rourke", image: "/logos/laing-orourke.png" },
+  { id: "neuren", name: "Neuren", image: "/logos/neuren.png" },
+  { id: "botanix", name: "Botanix", image: "/logos/botanix.png" },
+  { id: "catapult", name: "Catapult", image: "/logos/catapult.png" },
+  { id: "hilti", name: "Hilti", image: "/logos/hilti.png" },
+  { id: "megaport", name: "Megaport", image: "/logos/megaport.png" },
+  { id: "siteminder", name: "SiteMinder", image: "/logos/siteminder.png" },
+  { id: "telstra", name: "Telstra", image: "/logos/telstra.png" },
+  { id: "atlassian", name: "Atlassian", image: "/logos/atlassian.png" },
+];
+
 export const resourceItems = [
   {
     id: "resume-template",
