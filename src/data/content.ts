@@ -168,13 +168,48 @@ export const ourStory = {
 };
 
 export const coachesInfo = {
-  eyebrow: "Our coaches",
-  headline: "Built by people who've sat on the other side of the table",
+  eyebrow: "Our mentors",
+  headline: "Learn from people who lead the industries you want to break into",
   paragraphs: [
-    "Our coaches bring years of experience in recruitment, hiring and career coaching. They have spent their careers deciding who gets hired, and helping professionals on this exact journey get there.",
-    "They know what a recruiter notices in the first few seconds, what makes a shortlist, and what makes a candidate easy to say yes to. That's the knowledge we put in your hands.",
+    "Our mentors are senior leaders, engineers and advisors working across AI, data science, tech consulting and beyond. They guide you through your journey with real industry knowledge — not theory.",
+    "They know what hiring managers look for, how to position your skills and what it takes to stand out in competitive markets like Australia.",
   ],
 };
+
+export const coaches = [
+  {
+    id: "dr-mukundan",
+    name: "Dr. Mukundan A P",
+    title: "Data Management & AI Leader",
+    bio: "Ex-President of AI & Data Science. Chief Growth Officer and Board Director with a PhD. Expert in data governance, explainable AI and B2B growth strategy.",
+    image: "/coaches/dr-mukundan.png",
+    specialities: ["AI & Data Science", "Data Governance", "Leadership"],
+  },
+  {
+    id: "ankur-napa",
+    name: "Ankur Napa",
+    title: "Senior Advisor, AI, Data & Tech Solutions",
+    bio: "Senior Advisor at First Key Consulting, based in Australia. Specialises in AI, data and technology solutions across industries. 15,000+ LinkedIn followers.",
+    image: "/coaches/ankur-napa.png",
+    specialities: ["AI & Tech", "Consulting", "Australia Market"],
+  },
+  {
+    id: "jayveer-nanda",
+    name: "Jayveer Nanda",
+    title: "Data Science & Gen AI Engineering Leader",
+    bio: "Leader in data science, Gen AI and engineering with expertise in AIML, business analytics and mentoring. Consultant, SME and AI/ML trainer with 50,000+ LinkedIn followers.",
+    image: "/coaches/jayveer-nanda.png",
+    specialities: ["Data Science", "Gen AI", "Mentoring"],
+  },
+  {
+    id: "krunal-tanna",
+    name: "Krunal Tanna",
+    title: "Senior Agentic AI Engineer at CloudBees",
+    bio: "Building production-grade AI systems in Australia. Expert in RAG, knowledge graphs, LLMOps and MLOps. Hands-on engineer who knows what tech teams hire for.",
+    image: "/coaches/krunal-tanna.png",
+    specialities: ["AI Engineering", "RAG & LLMOps", "Australia Market"],
+  },
+];
 
 export const beyondJobSearch = {
   eyebrow: "More than a job search",
