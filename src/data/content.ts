@@ -188,10 +188,10 @@ export const coaches = [
   {
     id: "ankur-napa",
     name: "Ankur Napa",
-    title: "Senior Advisor, AI, Data & Tech Solutions",
-    bio: "Senior Advisor at First Key Consulting, based in Australia. Specialises in AI, data and technology solutions across industries. 15,000+ LinkedIn followers.",
+    title: "Growth Officer at Disruptive Advantage",
+    bio: "Former brewer turned digital transformation leader. Brewed at SABMiller India, Kaama Breweries and United Breweries before leading data & AI at AB InBev. Holds an MSc in Data Science and an MSc in Brewing & Alcohol Technology.",
     image: "/coaches/ankur-napa.png",
-    specialities: ["AI & Tech", "Consulting", "Australia Market"],
+    specialities: ["Data & AI", "Digital Transformation", "FMCG"],
   },
   {
     id: "jayveer-nanda",
