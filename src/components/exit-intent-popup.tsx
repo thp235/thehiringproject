@@ -6,8 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { PillButton } from "@/components/ui/pill-button";
 
-const STORAGE_KEY = "thp_exit_shown";
-const TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+const SESSION_KEY = "thp_quiz_popup_shown";
 
 /** Skip the popup on pages where the user is already converting */
 const SKIP_PATHS = ["/readiness-score", "/booking"];
@@ -19,29 +18,32 @@ export function ExitIntentPopup() {
   useEffect(() => {
     if (SKIP_PATHS.some((p) => pathname.startsWith(p))) return;
 
+    // Show once per browser session (clears when the tab/browser is closed)
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored && Date.now() - parseInt(stored, 10) < TTL_MS) return;
+      if (sessionStorage.getItem(SESSION_KEY)) return;
     } catch {
-      // localStorage unavailable — skip
       return;
     }
 
-    let armed = false;
+    let fired = false;
 
     function fire() {
-      if (!armed) return;
+      if (fired) return;
+      fired = true;
       setVisible(true);
+      clearTimeout(timedTrigger);
       document.removeEventListener("mouseleave", onMouseLeave);
       window.removeEventListener("scroll", onScroll);
     }
 
-    // Desktop: mouse exits toward the top of the viewport
+    // Primary trigger: show after 10 seconds regardless of behaviour
+    const timedTrigger = setTimeout(fire, 10000);
+
+    // Secondary triggers (fire sooner if user shows exit intent before 10s)
     function onMouseLeave(e: MouseEvent) {
       if (e.clientY <= 2) fire();
     }
 
-    // Mobile: user scrolls back toward the top after going down
     let prevY = window.scrollY;
     function onScroll() {
       const y = window.scrollY;
@@ -49,15 +51,11 @@ export function ExitIntentPopup() {
       prevY = y;
     }
 
-    // Arm after 8 seconds — don't interrupt someone who just landed
-    const timer = setTimeout(() => {
-      armed = true;
-      document.addEventListener("mouseleave", onMouseLeave);
-      window.addEventListener("scroll", onScroll, { passive: true });
-    }, 8000);
+    document.addEventListener("mouseleave", onMouseLeave);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      clearTimeout(timer);
+      clearTimeout(timedTrigger);
       document.removeEventListener("mouseleave", onMouseLeave);
       window.removeEventListener("scroll", onScroll);
     };
@@ -66,7 +64,7 @@ export function ExitIntentPopup() {
   function dismiss() {
     setVisible(false);
     try {
-      localStorage.setItem(STORAGE_KEY, Date.now().toString());
+      sessionStorage.setItem(SESSION_KEY, "1");
     } catch {
       // ignore
     }

@@ -6,6 +6,7 @@ import { QuestionsWeHear } from "@/components/sections/questions-we-hear";
 import { StatementScene } from "@/components/sections/statement-scene";
 import { JobReadyProgram } from "@/components/sections/job-ready-program";
 import { ComparisonTable } from "@/components/sections/comparison-table";
+import { QuizCtaBanner } from "@/components/sections/quiz-cta-banner";
 import { Community } from "@/components/sections/community";
 import { OurStory } from "@/components/sections/our-story";
 import { BeyondJobSearch } from "@/components/sections/beyond-job-search";
@@ -29,6 +30,7 @@ export default function Home() {
       <main>
         <Hero />
         <PlacementLogos />
+        <QuizCtaBanner />
         <WhatWeDo />
         <QuestionsWeHear />
         <StatementScene />

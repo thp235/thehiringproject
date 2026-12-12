@@ -6,10 +6,10 @@
 export const calendlyUrl = "https://calendly.com/thehiringproject-support/30min";
 
 export const navLinks = [
+  { label: "Score your profile", href: "/readiness-score" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Who it's for", href: "#who-its-for" },
   { label: "Coaches", href: "#coaches" },
-  { label: "Resources", href: "#resources" },
   { label: "Stories", href: "#stories" },
 ];
 
