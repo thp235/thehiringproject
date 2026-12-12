@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight, EB_Garamond } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/lib/smooth-scroll-provider";
 import { EnquiryProvider } from "@/lib/enquiry-context";
 import { MetaPixel } from "@/components/meta-pixel";
+import { CookieConsent } from "@/components/cookie-consent";
 import { GoogleTagManager } from "@next/third-parties/google";
 
 const GTM_ID = "GTM-TVM8XPDH";
@@ -66,6 +68,24 @@ export default function RootLayout({
     <html lang="en" className={`${interTight.variable} ${ebGaramond.variable}`}>
       <GoogleTagManager gtmId={GTM_ID} />
       <body>
+        {/* Google Consent Mode v2 — must run before GTM fires any tags */}
+        <Script
+          id="consent-mode-default"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('consent', 'default', {
+                'ad_storage': 'denied',
+                'ad_user_data': 'denied',
+                'ad_personalization': 'denied',
+                'analytics_storage': 'denied',
+                'wait_for_update': 500
+              });
+            `,
+          }}
+        />
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
@@ -79,6 +99,7 @@ export default function RootLayout({
         <SmoothScrollProvider>
           <EnquiryProvider>{children}</EnquiryProvider>
         </SmoothScrollProvider>
+        <CookieConsent />
       </body>
     </html>
   );

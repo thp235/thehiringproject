@@ -538,6 +538,7 @@ export const footerColumns = [
     links: [
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
+      { label: "Cookie Policy", href: "/cookie-policy" },
     ],
   },
 ];

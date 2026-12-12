@@ -72,8 +72,17 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-ink/10 pt-6 text-xs text-ink/60">
-          © 2026 The Hiring Project. All rights reserved.
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-6 text-xs text-ink/60">
+          <span>© 2026 The Hiring Project. All rights reserved.</span>
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("openCookiePreferences"))
+            }
+            className="transition-colors hover:text-cobalt"
+          >
+            Cookie Preferences
+          </button>
         </div>
       </div>
     </footer>
