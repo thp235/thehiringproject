@@ -76,7 +76,7 @@ function defaultPrefs(): ConsentPrefs {
     analytics: !honourDnt,
     marketing: false,
     embeds: true,
-    timestamp: new Date().toISOString(),
+    timestamp: "",
     version: CONSENT_VERSION,
   };
 }
