@@ -233,21 +233,9 @@ function useCountUp(target: number, duration = 1200) {
   return count;
 }
 
-// ─── Visa options ─────────────────────────────────────────────────────────────
-
-const VISA_OPTIONS = [
-  "485 Graduate visa",
-  "482 TSS (employer sponsored)",
-  "189 / 190 Skilled",
-  "Student visa",
-  "Citizen or Permanent Resident",
-  "Planning to move to Australia",
-  "Other / Not sure",
-];
-
 // ─── Phase types ──────────────────────────────────────────────────────────────
 
-type Phase = "intro" | "quiz" | "results";
+type Phase = "intro" | "quiz" | "capture" | "results";
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
@@ -258,15 +246,12 @@ export default function ReadinessScorePage() {
   const [pendingIdx, setPendingIdx] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
 
-  // Lead capture form state
-  const [formName, setFormName] = useState("");
-  const [formEmail, setFormEmail] = useState("");
-  const [formWhatsapp, setFormWhatsapp] = useState("+61 ");
-  const [formVisa, setFormVisa] = useState("");
-  const [formRole, setFormRole] = useState("");
-  const [formSubmitting, setFormSubmitting] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formError, setFormError] = useState("");
+  // Lead capture state (collected before showing results)
+  const [leadName, setLeadName] = useState("");
+  const [leadEmail, setLeadEmail] = useState("");
+  const [leadPhone, setLeadPhone] = useState("");
+  const [captureSubmitting, setCaptureSubmitting] = useState(false);
+  const [captureError, setCaptureError] = useState("");
 
   const handleAnswer = useCallback(
     (optionIdx: number) => {
@@ -284,21 +269,21 @@ export default function ReadinessScorePage() {
           setDirection(1);
           setCurrentQ((q) => q + 1);
         } else {
-          setPhase("results");
+          setPhase("capture");
         }
       }, 320);
     },
     [currentQ, answers, pendingIdx]
   );
 
-  async function handleFormSubmit(e: React.FormEvent) {
+  async function handleCapture(e: React.FormEvent) {
     e.preventDefault();
-    if (!formEmail || !formName || !formRole) {
-      setFormError("Please fill in your name, email and target role.");
+    if (!leadName.trim() || !leadEmail.trim()) {
+      setCaptureError("Please enter your name and email.");
       return;
     }
-    setFormError("");
-    setFormSubmitting(true);
+    setCaptureError("");
+    setCaptureSubmitting(true);
 
     const { total, pillars, weakest } = computeResults(answers);
 
@@ -307,11 +292,9 @@ export default function ReadinessScorePage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: formName,
-          email: formEmail,
-          whatsapp: formWhatsapp,
-          visaType: formVisa,
-          targetRole: formRole,
+          name: leadName,
+          email: leadEmail,
+          phone: leadPhone,
           totalScore: total,
           weakestPillar: weakest.name,
           pillars: Object.fromEntries(pillars.map((p) => [p.name, p.pct])),
@@ -321,11 +304,11 @@ export default function ReadinessScorePage() {
         }),
       });
     } catch {
-      // non-blocking — still show success
+      // non-blocking
     }
 
-    setFormSubmitting(false);
-    setFormSubmitted(true);
+    setCaptureSubmitting(false);
+    setPhase("results");
   }
 
   return (
@@ -365,29 +348,31 @@ export default function ReadinessScorePage() {
               onAnswer={handleAnswer}
             />
           )}
+          {phase === "capture" && (
+            <CaptureScreen
+              key="capture"
+              name={leadName}
+              email={leadEmail}
+              phone={leadPhone}
+              submitting={captureSubmitting}
+              error={captureError}
+              onNameChange={setLeadName}
+              onEmailChange={setLeadEmail}
+              onPhoneChange={setLeadPhone}
+              onSubmit={handleCapture}
+            />
+          )}
           {phase === "results" && (
             <ResultsScreen
               key="results"
               answers={answers}
-              formName={formName}
-              formEmail={formEmail}
-              formWhatsapp={formWhatsapp}
-              formVisa={formVisa}
-              formRole={formRole}
-              formSubmitting={formSubmitting}
-              formSubmitted={formSubmitted}
-              formError={formError}
-              onNameChange={setFormName}
-              onEmailChange={setFormEmail}
-              onWhatsappChange={setFormWhatsapp}
-              onVisaChange={setFormVisa}
-              onRoleChange={setFormRole}
-              onSubmit={handleFormSubmit}
               onRetake={() => {
                 setAnswers(Array(10).fill(-1));
                 setCurrentQ(0);
+                setLeadName("");
+                setLeadEmail("");
+                setLeadPhone("");
                 setPhase("intro");
-                setFormSubmitted(false);
               }}
             />
           )}
@@ -571,24 +556,112 @@ function QuizScreen({
   );
 }
 
+// ─── Capture Screen ───────────────────────────────────────────────────────────
+
+function CaptureScreen({
+  name, email, phone,
+  submitting, error,
+  onNameChange, onEmailChange, onPhoneChange,
+  onSubmit,
+}: {
+  name: string; email: string; phone: string;
+  submitting: boolean; error: string;
+  onNameChange: (v: string) => void;
+  onEmailChange: (v: string) => void;
+  onPhoneChange: (v: string) => void;
+  onSubmit: (e: React.FormEvent) => void;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -16 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className="text-center"
+    >
+      {/* Score ring — still unknown, pulsing */}
+      <div className="mx-auto mb-8 flex h-28 w-28 items-center justify-center">
+        <div className="relative h-28 w-28">
+          <svg viewBox="0 0 128 128" className="h-28 w-28 -rotate-90">
+            <circle cx="64" cy="64" r="52" fill="none" stroke="#e6e8ff" strokeWidth="8" />
+            <motion.circle
+              cx="64" cy="64" r="52"
+              fill="none" stroke="#5b5bff" strokeWidth="8"
+              strokeLinecap="round"
+              initial={{ strokeDasharray: "0 999" }}
+              animate={{ strokeDasharray: "80 999" }}
+              transition={{ duration: 1.2, ease: "easeOut" }}
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-2xl font-bold text-cobalt">✓</span>
+          </div>
+        </div>
+      </div>
+
+      <p className="text-xs font-semibold uppercase tracking-widest text-cobalt">
+        Quiz complete
+      </p>
+      <h2 className="mt-3 text-3xl font-bold tracking-tightest sm:text-4xl">
+        Your results are ready.
+      </h2>
+      <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-ink/60">
+        Enter your details and we'll show your score instantly — plus email you a personalised gap report.
+      </p>
+
+      <form onSubmit={onSubmit} className="mx-auto mt-8 max-w-sm text-left">
+        <div className="flex flex-col gap-3">
+          <input
+            type="text"
+            placeholder="First name"
+            value={name}
+            onChange={(e) => onNameChange(e.target.value)}
+            required
+            autoFocus
+            autoComplete="given-name"
+            className="w-full rounded-card border border-ink/10 bg-card px-4 py-3.5 text-sm font-medium text-ink placeholder:text-ink/30 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/10"
+          />
+          <input
+            type="email"
+            placeholder="Email address"
+            value={email}
+            onChange={(e) => onEmailChange(e.target.value)}
+            required
+            autoComplete="email"
+            className="w-full rounded-card border border-ink/10 bg-card px-4 py-3.5 text-sm font-medium text-ink placeholder:text-ink/30 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/10"
+          />
+          <input
+            type="tel"
+            placeholder="Phone number (optional)"
+            value={phone}
+            onChange={(e) => onPhoneChange(e.target.value)}
+            autoComplete="tel"
+            className="w-full rounded-card border border-ink/10 bg-card px-4 py-3.5 text-sm font-medium text-ink placeholder:text-ink/30 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/10"
+          />
+        </div>
+
+        {error && (
+          <p className="mt-2 text-xs font-medium text-red-600">{error}</p>
+        )}
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="mt-4 w-full rounded-full bg-navy py-4 text-sm font-semibold text-white transition-colors hover:bg-navy-ink disabled:opacity-60"
+        >
+          {submitting ? "One moment…" : "Show my score →"}
+        </button>
+        <p className="mt-3 text-center text-xs text-ink/30">
+          No spam. We&rsquo;ll only send your report and relevant tips.
+        </p>
+      </form>
+    </motion.div>
+  );
+}
+
 // ─── Results Screen ───────────────────────────────────────────────────────────
 
-function ResultsScreen({
-  answers,
-  formName, formEmail, formWhatsapp, formVisa, formRole,
-  formSubmitting, formSubmitted, formError,
-  onNameChange, onEmailChange, onWhatsappChange, onVisaChange, onRoleChange,
-  onSubmit, onRetake,
-}: {
-  answers: number[];
-  formName: string; formEmail: string; formWhatsapp: string; formVisa: string; formRole: string;
-  formSubmitting: boolean; formSubmitted: boolean; formError: string;
-  onNameChange: (v: string) => void; onEmailChange: (v: string) => void;
-  onWhatsappChange: (v: string) => void; onVisaChange: (v: string) => void;
-  onRoleChange: (v: string) => void;
-  onSubmit: (e: React.FormEvent) => void;
-  onRetake: () => void;
-}) {
+function ResultsScreen({ answers, onRetake }: { answers: number[]; onRetake: () => void }) {
   const { total, pillars, weakest } = computeResults(answers);
   const label = getScoreLabel(total);
   const description = getScoreDescription(total);
@@ -710,93 +783,6 @@ function ResultsScreen({
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
         </a>
-      </div>
-
-      {/* Lead capture form */}
-      <div className="mb-8 rounded-card-lg border border-ink/8 bg-card p-6 sm:p-8">
-        <h3 className="text-base font-bold tracking-tightest">
-          Get the full gap report by email
-        </h3>
-        <p className="mt-1.5 text-sm text-ink/60">
-          We'll send your score breakdown, diagnosis and action plan as a PDF — plus a few extra resources for your weakest pillar.
-        </p>
-
-        {formSubmitted ? (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="mt-6 rounded-card bg-cobalt-pale px-5 py-4 text-center"
-          >
-            <p className="text-sm font-semibold text-cobalt">
-              ✓ Report on its way! Check your inbox.
-            </p>
-          </motion.div>
-        ) : (
-          <form onSubmit={onSubmit} className="mt-5 flex flex-col gap-3">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <input
-                type="text"
-                placeholder="First name"
-                value={formName}
-                onChange={(e) => onNameChange(e.target.value)}
-                required
-                className="rounded-card border border-ink/10 bg-paper px-4 py-3 text-sm font-medium text-ink placeholder:text-ink/30 focus:border-cobalt focus:outline-none"
-              />
-              <input
-                type="email"
-                placeholder="Email address"
-                value={formEmail}
-                onChange={(e) => onEmailChange(e.target.value)}
-                required
-                className="rounded-card border border-ink/10 bg-paper px-4 py-3 text-sm font-medium text-ink placeholder:text-ink/30 focus:border-cobalt focus:outline-none"
-              />
-            </div>
-            <input
-              type="tel"
-              placeholder="WhatsApp number (optional)"
-              value={formWhatsapp}
-              onChange={(e) => onWhatsappChange(e.target.value)}
-              className="rounded-card border border-ink/10 bg-paper px-4 py-3 text-sm font-medium text-ink placeholder:text-ink/30 focus:border-cobalt focus:outline-none"
-            />
-            <select
-              value={formVisa}
-              onChange={(e) => onVisaChange(e.target.value)}
-              className="rounded-card border border-ink/10 bg-paper px-4 py-3 text-sm font-medium text-ink focus:border-cobalt focus:outline-none"
-            >
-              <option value="" disabled>
-                Visa / residency status
-              </option>
-              {VISA_OPTIONS.map((v) => (
-                <option key={v} value={v}>
-                  {v}
-                </option>
-              ))}
-            </select>
-            <input
-              type="text"
-              placeholder="Target role or industry"
-              value={formRole}
-              onChange={(e) => onRoleChange(e.target.value)}
-              required
-              className="rounded-card border border-ink/10 bg-paper px-4 py-3 text-sm font-medium text-ink placeholder:text-ink/30 focus:border-cobalt focus:outline-none"
-            />
-
-            {formError && (
-              <p className="text-xs font-medium text-red-600">{formError}</p>
-            )}
-
-            <button
-              type="submit"
-              disabled={formSubmitting}
-              className="mt-1 w-full rounded-full bg-cobalt py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-60"
-            >
-              {formSubmitting ? "Sending…" : "Email me the full report"}
-            </button>
-            <p className="text-center text-xs text-ink/30">
-              No spam. Unsubscribe any time.
-            </p>
-          </form>
-        )}
       </div>
 
       {/* Retake */}
