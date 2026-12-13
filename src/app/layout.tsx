@@ -9,7 +9,6 @@ import { CookieConsent } from "@/components/cookie-consent";
 import { GoogleTagManager } from "@next/third-parties/google";
 
 const GTM_ID = "GTM-TVM8XPDH";
-const GTM_ID_2 = "GTM-TC856SKV";
 
 const interTight = Inter_Tight({
   variable: "--font-sans",
@@ -68,7 +67,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${interTight.variable} ${ebGaramond.variable}`}>
       <GoogleTagManager gtmId={GTM_ID} />
-      <GoogleTagManager gtmId={GTM_ID_2} />
       <body>
         {/* Google Consent Mode v2 — must run before GTM fires any tags */}
         <Script
@@ -86,6 +84,19 @@ export default function RootLayout({
                 'wait_for_update': 500
               });
             `,
+          }}
+        />
+        {/* GTM-TC856SKV — loaded exactly as Google provided */}
+        <Script
+          id="gtag-tc856skv"
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TC856SKV"
+        />
+        <Script
+          id="gtag-tc856skv-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`,
           }}
         />
         <noscript>
