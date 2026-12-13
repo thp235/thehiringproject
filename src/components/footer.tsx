@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { ChevronDownIcon } from "@/components/ui/icons";
-import { footerColumns, contactEmail, contactPhone, calendlyUrl } from "@/data/content";
+import { footerColumns, contactEmail, contactPhone, contactAddress, calendlyUrl } from "@/data/content";
 
 export function Footer() {
   return (
@@ -30,6 +30,7 @@ export function Footer() {
               >
                 {contactEmail}
               </a>
+              <p className="text-ink/50">{contactAddress}</p>
             </div>
             <a
               href={calendlyUrl}

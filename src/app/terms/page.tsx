@@ -22,10 +22,10 @@ export default function TermsPage() {
           </h1>
           <p className="mt-3 text-sm text-ink/40">Last updated: 13 December 2026</p>
           <div className="mt-6 rounded-card border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-relaxed text-amber-800">
-            <strong>Note for the team:</strong> This is a production-ready draft. Fill in the five
-            bracketed values before publishing, and have an Australian lawyer review it once —
-            standard practice for any coaching business that handles payments, personal data, and
-            visa-holder clients.
+            <strong>Note for the team:</strong> Address has been filled in. Still outstanding:{" "}
+            <strong>[LEGAL ENTITY NAME]</strong>, <strong>[ABN NUMBER]</strong>,{" "}
+            <strong>[REFUND WINDOW]</strong>, and <strong>[STATE]</strong>. Have an Australian
+            lawyer review before publishing.
           </div>
         </div>
 
@@ -45,7 +45,7 @@ export default function TermsPage() {
             <p>
               The Hiring Project is operated by <strong>[LEGAL ENTITY NAME]</strong>, ABN{" "}
               <strong>[ABN NUMBER]</strong>, with its registered office at{" "}
-              <strong>[REGISTERED ADDRESS]</strong>, Australia.
+              <strong>Collins Square, Docklands, Melbourne VIC 3008, Australia</strong>.
             </p>
             <p>
               <strong>Contact:</strong>

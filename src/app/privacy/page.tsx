@@ -59,15 +59,11 @@ export default function PrivacyPage() {
             <code className="rounded bg-amber-100 px-1 font-mono text-xs">
               [LEGAL ENTITY NAME]
             </code>
-            ,{" "}
+            {" "}and{" "}
             <code className="rounded bg-amber-100 px-1 font-mono text-xs">
               [ABN NUMBER]
             </code>
-            ,{" "}
-            <code className="rounded bg-amber-100 px-1 font-mono text-xs">
-              [REGISTERED ADDRESS]
-            </code>
-            .
+            . Address has been filled in.
           </div>
 
           {/* Intro */}
@@ -97,7 +93,10 @@ export default function PrivacyPage() {
               </p>
               <p>
                 Our registered address is{" "}
-                <strong>[REGISTERED ADDRESS]</strong>, Australia.
+                <strong>
+                  Collins Square, Docklands, Melbourne VIC 3008, Australia
+                </strong>
+                .
               </p>
               <p>
                 For all privacy enquiries, contact us at{" "}
@@ -487,7 +486,7 @@ export default function PrivacyPage() {
                 </li>
                 <li>
                   <strong>Post:</strong> Privacy Officer, The Hiring Project,{" "}
-                  [REGISTERED ADDRESS], Australia
+                  Collins Square, Docklands, Melbourne VIC 3008, Australia
                 </li>
               </ul>
               <p>

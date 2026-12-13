@@ -507,6 +507,7 @@ export const toolDockItems = [
 
 export const contactEmail = "support@thehiringproject.co";
 export const contactPhone = "+61 3 4708 4182";
+export const contactAddress = "Collins Square, Docklands, Melbourne VIC 3008";
 
 export const footerColumns = [
   {
