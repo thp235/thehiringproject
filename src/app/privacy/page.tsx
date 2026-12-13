@@ -52,25 +52,10 @@ export default function PrivacyPage() {
             </p>
           </div>
 
-          {/* Team note */}
-          <div className="mb-12 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
-            <strong className="font-semibold">Team note:</strong> The following
-            placeholders must be replaced before publishing:{" "}
-            <code className="rounded bg-amber-100 px-1 font-mono text-xs">
-              [LEGAL ENTITY NAME]
-            </code>
-            {" "}and{" "}
-            <code className="rounded bg-amber-100 px-1 font-mono text-xs">
-              [ABN NUMBER]
-            </code>
-            . Address has been filled in.
-          </div>
-
           {/* Intro */}
           <div className="legal-body mb-12">
             <p>
-              This Privacy Policy describes how <strong>[LEGAL ENTITY NAME]</strong>{" "}
-              (ABN <strong>[ABN NUMBER]</strong>), trading as{" "}
+              This Privacy Policy describes how{" "}
               <strong>The Hiring Project</strong> (&ldquo;we&rdquo;,
               &ldquo;us&rdquo;, &ldquo;our&rdquo;), collects, uses, discloses,
               and manages your personal information in accordance with the{" "}

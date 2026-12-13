@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitHeadline } from "@/components/ui/split-headline";
 import { viewportOnce } from "@/lib/motion";
+import { calendlyUrl } from "@/data/content";
 
-type CellValue = string | "check" | null;
+type CellValue = string | "check" | "cta" | null;
 
 const columns = [
   { label: "The Hiring Project", highlight: true },
@@ -17,7 +19,7 @@ const columns = [
 const rows: { feature: string; cells: [CellValue, CellValue, CellValue, CellValue] }[] = [
   {
     feature: "Cost",
-    cells: ["From A$[price]", "Free", "Free (employer pays)", "A$500–3,000"],
+    cells: ["cta", "Free", "Free (employer pays)", "A$2,000–8,000"],
   },
   {
     feature: "Time to interviews",
@@ -82,6 +84,18 @@ function Cell({ value, isHighlight }: { value: CellValue; isHighlight: boolean }
   }
   if (value === "check") {
     return <CheckMark />;
+  }
+  if (value === "cta") {
+    return (
+      <Link
+        href={calendlyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center rounded-full bg-cobalt px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt/90"
+      >
+        Talk to a mentor →
+      </Link>
+    );
   }
   return (
     <span className={isHighlight ? "font-semibold text-ink" : "text-ink/60"}>
