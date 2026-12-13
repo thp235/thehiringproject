@@ -9,6 +9,7 @@ import { CookieConsent } from "@/components/cookie-consent";
 import { GoogleTagManager } from "@next/third-parties/google";
 
 const GTM_ID = "GTM-TVM8XPDH";
+const GTM_ID_2 = "GTM-TC856SKV";
 
 const interTight = Inter_Tight({
   variable: "--font-sans",
@@ -67,6 +68,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${interTight.variable} ${ebGaramond.variable}`}>
       <GoogleTagManager gtmId={GTM_ID} />
+      <GoogleTagManager gtmId={GTM_ID_2} />
       <body>
         {/* Google Consent Mode v2 — must run before GTM fires any tags */}
         <Script
