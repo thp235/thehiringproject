@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Logo } from "@/components/ui/logo";
@@ -249,6 +249,7 @@ export default function ReadinessScorePage() {
   // Lead capture state (collected before showing results)
   const [leadName, setLeadName] = useState("");
   const [leadEmail, setLeadEmail] = useState("");
+  const [leadDialCode, setLeadDialCode] = useState("+61");
   const [leadPhone, setLeadPhone] = useState("");
   const [captureSubmitting, setCaptureSubmitting] = useState(false);
   const [captureError, setCaptureError] = useState("");
@@ -278,8 +279,8 @@ export default function ReadinessScorePage() {
 
   async function handleCapture(e: React.FormEvent) {
     e.preventDefault();
-    if (!leadName.trim() || !leadEmail.trim()) {
-      setCaptureError("Please enter your name and email.");
+    if (!leadName.trim() || !leadEmail.trim() || !leadPhone.trim()) {
+      setCaptureError("Please fill in all three fields.");
       return;
     }
     setCaptureError("");
@@ -294,7 +295,7 @@ export default function ReadinessScorePage() {
         body: JSON.stringify({
           name: leadName,
           email: leadEmail,
-          phone: leadPhone,
+          phone: `${leadDialCode} ${leadPhone}`,
           totalScore: total,
           weakestPillar: weakest.name,
           pillars: Object.fromEntries(pillars.map((p) => [p.name, p.pct])),
@@ -353,11 +354,13 @@ export default function ReadinessScorePage() {
               key="capture"
               name={leadName}
               email={leadEmail}
+              dialCode={leadDialCode}
               phone={leadPhone}
               submitting={captureSubmitting}
               error={captureError}
               onNameChange={setLeadName}
               onEmailChange={setLeadEmail}
+              onDialCodeChange={setLeadDialCode}
               onPhoneChange={setLeadPhone}
               onSubmit={handleCapture}
             />
@@ -371,6 +374,7 @@ export default function ReadinessScorePage() {
                 setCurrentQ(0);
                 setLeadName("");
                 setLeadEmail("");
+                setLeadDialCode("+61");
                 setLeadPhone("");
                 setPhase("intro");
               }}
@@ -556,18 +560,186 @@ function QuizScreen({
   );
 }
 
+// ─── Country dial codes ───────────────────────────────────────────────────────
+
+const DIAL_CODES = [
+  { code: "+61", country: "Australia", flag: "🇦🇺" },
+  { code: "+91", country: "India", flag: "🇮🇳" },
+  { code: "+1", country: "United States", flag: "🇺🇸" },
+  { code: "+44", country: "United Kingdom", flag: "🇬🇧" },
+  { code: "+64", country: "New Zealand", flag: "🇳🇿" },
+  { code: "+65", country: "Singapore", flag: "🇸🇬" },
+  { code: "+60", country: "Malaysia", flag: "🇲🇾" },
+  { code: "+63", country: "Philippines", flag: "🇵🇭" },
+  { code: "+62", country: "Indonesia", flag: "🇮🇩" },
+  { code: "+66", country: "Thailand", flag: "🇹🇭" },
+  { code: "+84", country: "Vietnam", flag: "🇻🇳" },
+  { code: "+86", country: "China", flag: "🇨🇳" },
+  { code: "+82", country: "South Korea", flag: "🇰🇷" },
+  { code: "+81", country: "Japan", flag: "🇯🇵" },
+  { code: "+92", country: "Pakistan", flag: "🇵🇰" },
+  { code: "+880", country: "Bangladesh", flag: "🇧🇩" },
+  { code: "+94", country: "Sri Lanka", flag: "🇱🇰" },
+  { code: "+977", country: "Nepal", flag: "🇳🇵" },
+  { code: "+971", country: "UAE", flag: "🇦🇪" },
+  { code: "+966", country: "Saudi Arabia", flag: "🇸🇦" },
+  { code: "+20", country: "Egypt", flag: "🇪🇬" },
+  { code: "+27", country: "South Africa", flag: "🇿🇦" },
+  { code: "+234", country: "Nigeria", flag: "🇳🇬" },
+  { code: "+254", country: "Kenya", flag: "🇰🇪" },
+  { code: "+33", country: "France", flag: "🇫🇷" },
+  { code: "+49", country: "Germany", flag: "🇩🇪" },
+  { code: "+39", country: "Italy", flag: "🇮🇹" },
+  { code: "+34", country: "Spain", flag: "🇪🇸" },
+  { code: "+31", country: "Netherlands", flag: "🇳🇱" },
+  { code: "+46", country: "Sweden", flag: "🇸🇪" },
+  { code: "+47", country: "Norway", flag: "🇳🇴" },
+  { code: "+45", country: "Denmark", flag: "🇩🇰" },
+  { code: "+358", country: "Finland", flag: "🇫🇮" },
+  { code: "+41", country: "Switzerland", flag: "🇨🇭" },
+  { code: "+43", country: "Austria", flag: "🇦🇹" },
+  { code: "+48", country: "Poland", flag: "🇵🇱" },
+  { code: "+7", country: "Russia", flag: "🇷🇺" },
+  { code: "+55", country: "Brazil", flag: "🇧🇷" },
+  { code: "+52", country: "Mexico", flag: "🇲🇽" },
+  { code: "+54", country: "Argentina", flag: "🇦🇷" },
+  { code: "+56", country: "Chile", flag: "🇨🇱" },
+  { code: "+57", country: "Colombia", flag: "🇨🇴" },
+  { code: "+1", country: "Canada", flag: "🇨🇦" },
+];
+
+// ─── Phone input with dial code ───────────────────────────────────────────────
+
+function PhoneInput({
+  dialCode,
+  phone,
+  onDialCodeChange,
+  onPhoneChange,
+}: {
+  dialCode: string;
+  phone: string;
+  onDialCodeChange: (v: string) => void;
+  onPhoneChange: (v: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const selected = DIAL_CODES.find((d) => d.code === dialCode && d.country === "Australia")
+    ?? DIAL_CODES.find((d) => d.code === dialCode)
+    ?? DIAL_CODES[0];
+
+  const filtered = search.trim()
+    ? DIAL_CODES.filter(
+        (d) =>
+          d.country.toLowerCase().includes(search.toLowerCase()) ||
+          d.code.includes(search)
+      )
+    : DIAL_CODES;
+
+  // Close on outside click
+  useEffect(() => {
+    if (!open) return;
+    function handleClick(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setOpen(false);
+        setSearch("");
+      }
+    }
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [open]);
+
+  return (
+    <div className="flex gap-2">
+      {/* Dial code picker */}
+      <div ref={dropdownRef} className="relative shrink-0">
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          className="flex h-full min-w-[90px] items-center gap-1.5 rounded-card border border-ink/10 bg-card px-3 py-3.5 text-sm font-medium text-ink transition-colors hover:border-cobalt/40 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/10"
+          aria-label="Select country code"
+        >
+          <span className="text-base leading-none">{selected.flag}</span>
+          <span className="font-mono text-xs">{selected.code}</span>
+          <svg viewBox="0 0 12 12" className="ml-auto h-3 w-3 text-ink/30" fill="none">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+
+        {open && (
+          <div className="absolute left-0 top-full z-50 mt-1.5 w-64 overflow-hidden rounded-xl border border-ink/10 bg-card shadow-xl">
+            {/* Search */}
+            <div className="border-b border-ink/8 p-2">
+              <input
+                type="text"
+                placeholder="Search country…"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                autoFocus
+                className="w-full rounded-lg bg-paper px-3 py-2 text-xs text-ink placeholder:text-ink/30 focus:outline-none"
+              />
+            </div>
+            {/* List */}
+            <ul className="max-h-52 overflow-y-auto py-1" role="listbox">
+              {filtered.map((d, i) => (
+                <li key={`${d.code}-${d.country}-${i}`}>
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={d.code === dialCode && d.country === selected.country}
+                    onClick={() => {
+                      onDialCodeChange(d.code);
+                      setOpen(false);
+                      setSearch("");
+                    }}
+                    className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm transition-colors hover:bg-cobalt-pale/60 ${
+                      d.code === dialCode && d.country === selected.country
+                        ? "bg-cobalt-pale/40 font-semibold text-cobalt"
+                        : "text-ink/80"
+                    }`}
+                  >
+                    <span className="w-5 text-base">{d.flag}</span>
+                    <span className="flex-1 text-xs">{d.country}</span>
+                    <span className="font-mono text-xs text-ink/40">{d.code}</span>
+                  </button>
+                </li>
+              ))}
+              {filtered.length === 0 && (
+                <li className="px-4 py-3 text-xs text-ink/40">No results</li>
+              )}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {/* Phone number input */}
+      <input
+        type="tel"
+        placeholder="WhatsApp number"
+        value={phone}
+        onChange={(e) => onPhoneChange(e.target.value)}
+        required
+        autoComplete="tel-national"
+        className="min-w-0 flex-1 rounded-card border border-ink/10 bg-card px-4 py-3.5 text-sm font-medium text-ink placeholder:text-ink/30 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/10"
+      />
+    </div>
+  );
+}
+
 // ─── Capture Screen ───────────────────────────────────────────────────────────
 
 function CaptureScreen({
-  name, email, phone,
+  name, email, dialCode, phone,
   submitting, error,
-  onNameChange, onEmailChange, onPhoneChange,
+  onNameChange, onEmailChange, onDialCodeChange, onPhoneChange,
   onSubmit,
 }: {
-  name: string; email: string; phone: string;
+  name: string; email: string; dialCode: string; phone: string;
   submitting: boolean; error: string;
   onNameChange: (v: string) => void;
   onEmailChange: (v: string) => void;
+  onDialCodeChange: (v: string) => void;
   onPhoneChange: (v: string) => void;
   onSubmit: (e: React.FormEvent) => void;
 }) {
@@ -579,7 +751,7 @@ function CaptureScreen({
       transition={{ duration: 0.4, ease: "easeOut" }}
       className="text-center"
     >
-      {/* Score ring — still unknown, pulsing */}
+      {/* Score ring — complete, pulsing */}
       <div className="mx-auto mb-8 flex h-28 w-28 items-center justify-center">
         <div className="relative h-28 w-28">
           <svg viewBox="0 0 128 128" className="h-28 w-28 -rotate-90">
@@ -589,7 +761,7 @@ function CaptureScreen({
               fill="none" stroke="#5b5bff" strokeWidth="8"
               strokeLinecap="round"
               initial={{ strokeDasharray: "0 999" }}
-              animate={{ strokeDasharray: "80 999" }}
+              animate={{ strokeDasharray: "327 999" }}
               transition={{ duration: 1.2, ease: "easeOut" }}
             />
           </svg>
@@ -606,7 +778,7 @@ function CaptureScreen({
         Your results are ready.
       </h2>
       <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-ink/60">
-        Enter your details and we'll show your score instantly — plus email you a personalised gap report.
+        Enter your details and we&rsquo;ll reveal your score — plus send you a personalised gap report.
       </p>
 
       <form onSubmit={onSubmit} className="mx-auto mt-8 max-w-sm text-left">
@@ -630,13 +802,11 @@ function CaptureScreen({
             autoComplete="email"
             className="w-full rounded-card border border-ink/10 bg-card px-4 py-3.5 text-sm font-medium text-ink placeholder:text-ink/30 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/10"
           />
-          <input
-            type="tel"
-            placeholder="Phone number (optional)"
-            value={phone}
-            onChange={(e) => onPhoneChange(e.target.value)}
-            autoComplete="tel"
-            className="w-full rounded-card border border-ink/10 bg-card px-4 py-3.5 text-sm font-medium text-ink placeholder:text-ink/30 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/10"
+          <PhoneInput
+            dialCode={dialCode}
+            phone={phone}
+            onDialCodeChange={onDialCodeChange}
+            onPhoneChange={onPhoneChange}
           />
         </div>
 
