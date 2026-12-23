@@ -197,8 +197,6 @@ function MobileMenuSheet({ onClose }: { onClose: () => void }) {
       <div className="px-6 pb-8">
         <Link
           href={calendlyUrl}
-          target="_blank"
-          rel="noopener noreferrer"
           onClick={onClose}
           className="block w-full rounded-full bg-cobalt px-6 py-4 text-center text-base font-semibold text-white"
         >

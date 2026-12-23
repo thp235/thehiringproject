@@ -48,8 +48,6 @@ export function MobileEnquireBar() {
         >
           <a
             href={calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="block w-full rounded-full bg-navy px-6 py-3.5 text-center text-sm font-semibold text-white shadow-card-hover active:scale-[0.98]"
           >
             Book a free call

@@ -34,8 +34,6 @@ export function Footer() {
             </div>
             <a
               href={calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="mt-6 inline-flex w-fit items-center justify-center rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-ink"
             >
               Book a free call

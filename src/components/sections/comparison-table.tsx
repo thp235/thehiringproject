@@ -89,8 +89,6 @@ function Cell({ value, isHighlight }: { value: CellValue; isHighlight: boolean }
     return (
       <Link
         href={calendlyUrl}
-        target="_blank"
-        rel="noopener noreferrer"
         className="inline-flex items-center rounded-full bg-cobalt px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt/90"
       >
         Talk to a mentor →

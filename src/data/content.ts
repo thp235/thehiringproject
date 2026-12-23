@@ -3,7 +3,7 @@
 // invented. Anything still marked [PLACEHOLDER] / [SQUARE BRACKETS] needs a
 // real asset before launch.
 
-export const calendlyUrl = "https://calendly.com/thehiringproject-support/30min";
+export const calendlyUrl = "/book";
 
 export const navLinks = [
   { label: "Score your profile", href: "/readiness-score" },

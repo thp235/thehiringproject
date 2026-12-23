@@ -124,8 +124,6 @@ export function Hero() {
           {/* Primary — cobalt / violet */}
           <a
             href={calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex w-full items-center justify-center rounded-full bg-cobalt px-7 py-3.5 text-[0.95rem] font-semibold tracking-tight text-white transition-colors hover:bg-cobalt-hover sm:w-auto"
           >
             Book my free 30-minute call
@@ -134,8 +132,6 @@ export function Hero() {
           {/* Secondary — white bg, cobalt border */}
           <a
             href={calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex w-full items-center justify-center rounded-full border border-cobalt bg-card px-7 py-3.5 text-[0.95rem] font-semibold tracking-tight text-ink transition-colors hover:bg-cobalt-pale sm:w-auto"
           >
             See who stopped being invisible

@@ -944,8 +944,6 @@ function ResultsScreen({ answers, onRetake }: { answers: number[]; onRetake: () 
         </p>
         <a
           href={calendlyUrl}
-          target="_blank"
-          rel="noopener noreferrer"
           className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-navy transition-colors hover:bg-white/90"
         >
           Book my free call
