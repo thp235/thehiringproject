@@ -380,7 +380,10 @@ export function BookingClient() {
             <Logo variant="navy" className="h-11 w-11" />
           </span>
           <a
-            href="#book"
+            href={GOOGLE_CAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => pushEvent("booking_cta_click", { location: "header" })}
             className="rounded-full border border-cobalt/30 px-5 py-2 text-xs font-semibold text-cobalt transition-colors hover:bg-cobalt hover:text-white"
           >
             Book free call
@@ -432,7 +435,10 @@ export function BookingClient() {
               </div>
 
               <a
-                href="#book"
+                href={GOOGLE_CAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => pushEvent("booking_cta_click", { location: "hero" })}
                 className="mt-10 inline-flex items-center gap-2.5 rounded-full bg-cobalt px-9 py-4 text-sm font-semibold text-white shadow-xl shadow-cobalt/30 transition-all hover:scale-[1.03] hover:bg-cobalt/90 active:scale-100"
               >
                 Grab your free time slot
@@ -466,29 +472,6 @@ export function BookingClient() {
                 <p className="mt-1 text-xs text-ink/50">{s.label}</p>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* ── What to expect ── */}
-        <section className="px-5 py-16 sm:px-6 sm:py-20 md:px-10">
-          <div className="mx-auto max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-cobalt">What happens on the call</p>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-              30 minutes. No fluff. Real answers.
-            </h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {[
-                { n: "01", title: "Live profile review", body: "Resume, LinkedIn, how you're applying — we look at it all in real time." },
-                { n: "02", title: "Name the blockers", body: "We tell you the 1–3 specific things costing you callbacks in your situation." },
-                { n: "03", title: "Honest answer", body: "Whether we can help, or whether you'd be better served elsewhere." },
-              ].map((item) => (
-                <div key={item.n} className="rounded-2xl border border-ink/8 bg-paper p-6">
-                  <span className="font-mono text-xs font-bold text-cobalt">{item.n}</span>
-                  <p className="mt-3 font-semibold text-navy">{item.title}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink/60">{item.body}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -725,7 +708,10 @@ export function BookingClient() {
               It&rsquo;s free. It&rsquo;s 30 minutes. And we&rsquo;ll tell you honestly if we can help or not.
             </p>
             <a
-              href="#book"
+              href={GOOGLE_CAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => pushEvent("booking_cta_click", { location: "bottom_cta" })}
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-cobalt shadow-xl transition-all hover:scale-[1.02] active:scale-100"
             >
               Book your free audit
