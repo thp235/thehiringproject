@@ -7,12 +7,6 @@ import { SplitHeadline } from "@/components/ui/split-headline";
 import { icons, type IconName, CheckIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { viewportOnce } from "@/lib/motion";
 import { jobReadyProgramSteps, jobReadyProgramTabs, whatYouGetItems } from "@/data/content";
-import dynamic from "next/dynamic";
-
-const ProgramViz = dynamic(
-  () => import("@/components/animations/program-viz").then((m) => ({ default: m.ProgramViz })),
-  { ssr: false, loading: () => null }
-);
 
 // One consistent icon badge per step — matches the badge style used
 // everywhere else on the site (Who It's For, differentiators, etc.)
@@ -37,17 +31,11 @@ function StepIcon({ stepId, className = "" }: { stepId: string; className?: stri
   );
 }
 
-const stepIds = jobReadyProgramSteps.map((s) => s.id);
-
 export function JobReadyProgram() {
   const [activeTab, setActiveTab] = useState<(typeof jobReadyProgramTabs)[number]["id"]>(
     "program"
   );
   const [expandedStep, setExpandedStep] = useState<string | null>(null);
-  const [hoveredStep, setHoveredStep] = useState<string | null>(null);
-
-  const activeStepId = hoveredStep ?? expandedStep ?? stepIds[0];
-  const activeStepIndex = Math.max(0, stepIds.indexOf(activeStepId));
 
   return (
     <section id="how-it-works" className="overflow-x-clip px-5 py-16 sm:px-6 sm:py-20 md:px-10 lg:py-32">
@@ -65,12 +53,10 @@ export function JobReadyProgram() {
         </p>
       </div>
 
-      {/* Desktop / large tablet: particle viz + tabbed panel */}
-      <div className="mx-auto mt-16 hidden max-w-7xl gap-10 lg:grid lg:grid-cols-[300px_1fr] lg:gap-16">
-        <div className="relative overflow-hidden rounded-2xl border border-ink/5 bg-card">
-          <ProgramViz stepIndex={activeStepIndex} className="absolute inset-0" />
-        </div>
-        <TabPanel activeTab={activeTab} setActiveTab={setActiveTab} onHoverStep={setHoveredStep} />
+      {/* Desktop / large tablet: tabbed folder panel + cascading grid */}
+      <div className="mx-auto mt-16 hidden max-w-7xl gap-10 lg:grid lg:grid-cols-[220px_1fr] lg:gap-16">
+        <IconCluster />
+        <TabPanel activeTab={activeTab} setActiveTab={setActiveTab} />
       </div>
 
       {/* Mobile / tablet: sticky segmented control + vertical accordion */}
@@ -93,8 +79,6 @@ export function JobReadyProgram() {
                     onClick={() => setExpandedStep(isOpen ? null : step.id)}
                     aria-expanded={isOpen}
                     className="flex w-full items-center gap-4 p-4 text-left"
-                    onMouseEnter={() => setHoveredStep(step.id)}
-                    onMouseLeave={() => setHoveredStep(null)}
                   >
                     <StepIcon stepId={step.id} className="h-11 w-11" />
                     <div className="min-w-0 flex-1">
@@ -171,14 +155,55 @@ function SegmentedControl({
   );
 }
 
+const clusterIcons = [
+  "resume",
+  "linkedin",
+  "compass",
+  "handshake",
+  "microphone",
+  "briefcase",
+] as const;
+
+const scatter = [
+  { x: -40, y: -60, rotate: -18 },
+  { x: 50, y: -30, rotate: 12 },
+  { x: -70, y: 20, rotate: 8 },
+  { x: 30, y: 60, rotate: -10 },
+  { x: -20, y: -90, rotate: 20 },
+  { x: 70, y: 10, rotate: -14 },
+];
+
+function IconCluster() {
+  return (
+    <div className="relative mx-auto hidden h-56 w-56 lg:block" aria-hidden>
+      {clusterIcons.map((name, index) => {
+        const Icon = icons[name];
+        const from = scatter[index % scatter.length];
+        const col = index % 3;
+        const row = Math.floor(index / 3);
+        return (
+          <motion.span
+            key={name}
+            initial={{ x: from.x, y: from.y, rotate: from.rotate, opacity: 0 }}
+            whileInView={{ x: col * 64 - 64, y: row * 64 - 32, rotate: 0, opacity: 1 }}
+            viewport={viewportOnce}
+            transition={{ duration: 0.7, delay: index * 0.05, ease: "easeOut" }}
+            className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink/10 bg-card text-navy shadow-card"
+          >
+            <Icon className="h-5 w-5" />
+          </motion.span>
+        );
+      })}
+    </div>
+  );
+}
+
 function TabPanel({
   activeTab,
   setActiveTab,
-  onHoverStep,
 }: {
   activeTab: string;
   setActiveTab: (id: (typeof jobReadyProgramTabs)[number]["id"]) => void;
-  onHoverStep: (id: string | null) => void;
 }) {
   return (
     <div className="rounded-card-lg bg-card p-6 shadow-card sm:p-10">
@@ -215,8 +240,6 @@ function TabPanel({
                 viewport={viewportOnce}
                 transition={{ duration: 0.5, delay: index * 0.07 }}
                 className="rounded-card border border-ink/5 bg-paper p-5"
-                onMouseEnter={() => onHoverStep(step.id)}
-                onMouseLeave={() => onHoverStep(null)}
               >
                 <StepIcon stepId={step.id} className="h-12 w-12" />
                 <p className="mt-4 text-xs font-semibold text-cobalt">{step.number}</p>
