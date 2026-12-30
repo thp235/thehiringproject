@@ -317,30 +317,49 @@ export const faqItems = [
     id: "guarantee",
     question: "Do you guarantee a job?",
     answer:
-      "No. No one can honestly guarantee a job, and we don't give visa advice either. What we guarantee is our effort: a clear strategy, a stronger profile and better preparation, so you're ready when the right opportunity comes.",
+      "No. No honest coach can, and anyone who does is selling you something else. What we do guarantee is a system that makes you un-ignorable to recruiters. If you complete every step in your first 30 days and don't receive a single callback from an employer, we keep coaching you at no extra cost until you do.",
+  },
+  {
+    id: "cost",
+    question: "How much does it cost?",
+    answer:
+      "Programs start from A$990. The free 30-minute strategy call helps you choose the right one for your situation. There's no pressure to buy on the call — if we're not the right fit, we'll tell you.",
+  },
+  {
+    id: "how-long",
+    question: "How long does it take?",
+    answer:
+      "The full Job Ready Program runs 8 weeks. Most clients start getting callbacks within 3 weeks of rebuilding their profile. Weekly sprints keep things moving without overwhelming your current schedule.",
   },
   {
     id: "already-there",
     question: "Do I need to be in Australia already?",
     answer:
-      "No. We work with professionals who are planning their move as well as those already there.",
+      "You need valid Australian work rights — student, 485, 482, 189, 190, partner, PR, or citizen all work. If you're still offshore, we're happy to speak, but we can only start the program once you've arrived and your work rights are active.",
   },
   {
     id: "industries",
-    question: "Is this only for certain industries?",
-    answer: "No. We work with professionals across industries and career stages.",
+    question: "Which industries do you cover?",
+    answer:
+      "Technology, data, business, finance, engineering, marketing, healthcare, and other corporate roles. Our mentors cover AI, data science, digital transformation and engineering in depth — but the job-search system we build with you works across industries.",
   },
   {
-    id: "how-it-works",
-    question: "How does the program work?",
+    id: "not-working",
+    question: "What if it's not working for me?",
     answer:
-      "It starts with a profile assessment, then moves step by step through your resume, LinkedIn, recruiter strategy and interview preparation.",
+      "If you complete every step in your first 30 days and don't get a single callback, we keep coaching you at no extra cost until you do. If you don't complete the steps, no refund applies. We're upfront about this so there are no surprises before you start.",
   },
   {
-    id: "get-started",
-    question: "How do I get started?",
+    id: "why-cost",
+    question: "Why does this cost more than other coaches?",
     answer:
-      "Send an enquiry. We'll get back to you to understand your goals and suggest the right next step.",
+      "Most career coaches have no industry experience in the role you want. Our 4 mentors are senior professionals who've actually hired for those roles. You're not paying for coaching — you're paying for access to the people who make hiring decisions, plus the system that gets you in front of them.",
+  },
+  {
+    id: "who-not",
+    question: "Who shouldn't apply for this?",
+    answer:
+      "If you're looking for a shortcut, a guaranteed job, visa help, or someone to apply on your behalf — we're not the right fit. If you're ready to put in 2 focused hours a day for 4–8 weeks on top of your current schedule, we are.",
   },
 ];
 
@@ -523,6 +542,7 @@ export const footerColumns = [
     links: [
       { label: "Our story", href: "#our-story" },
       { label: "Stories", href: "#stories" },
+      { label: "After the job →", href: "/after-the-job" },
       { label: "Contact", href: `mailto:${contactEmail}` },
     ],
   },

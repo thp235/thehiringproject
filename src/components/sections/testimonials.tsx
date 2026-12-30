@@ -24,8 +24,8 @@ export function Testimonials() {
         <Eyebrow>Client testimonials</Eyebrow>
         <SplitHeadline
           as="h2"
-          segments={["What our clients", "say"]}
-          accentSegments={["say"]}
+          segments={["Real people. Real roles.", "Check them on LinkedIn."]}
+          accentSegments={["Check them on LinkedIn."]}
           className="mx-auto mt-4 text-heading font-bold"
         />
         <p className="mx-auto mt-4 max-w-md text-base text-ink/60">
@@ -56,6 +56,14 @@ export function Testimonials() {
         )}
       </div>
 
+      <div className="mt-10 text-center">
+        <a
+          href="#stories"
+          className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3 text-sm font-semibold text-ink/70 transition-colors hover:border-cobalt hover:text-cobalt"
+        >
+          See all stories →
+        </a>
+      </div>
     </section>
   );
 }
